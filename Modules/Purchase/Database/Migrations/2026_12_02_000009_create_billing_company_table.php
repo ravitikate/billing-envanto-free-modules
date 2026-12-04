@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (Schema::hasTable('billing_company')) {
+            return;
+        }
+
+        Schema::create('billing_company', function (Blueprint $table) {
+            $table->integer('id')->autoIncrement();
+            $table->integer('company_group_id')->nullable();
+            $table->string('billing_company_name')->nullable();
+            $table->integer('status')->default(1);
+            $table->dateTime('created_at')->useCurrent();
+            $table->dateTime('updated_at')->useCurrent();
+        });
+    }
+
+    public function down(): void
+    {
+        // This migration may skip a pre-existing table, so it cannot safely remove one.
+    }
+};

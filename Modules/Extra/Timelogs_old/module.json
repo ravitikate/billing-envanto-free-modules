@@ -1,0 +1,16 @@
+{
+    "name": "Timelogs",
+    "alias": "timelogs",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Employees",
+        "Projects",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Timelogs\\Providers\\TimelogsServiceProvider"
+    ],
+    "files": []
+}

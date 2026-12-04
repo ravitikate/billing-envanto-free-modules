@@ -1,0 +1,14 @@
+{
+    "name": "KnowledgeBase",
+    "alias": "knowledgebase",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\KnowledgeBase\\Providers\\KnowledgeBaseServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Expenses",
+    "alias": "expenses",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Employees",
+        "BankAccount",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Expenses\\Providers\\ExpensesServiceProvider"
+    ],
+    "files": []
+}

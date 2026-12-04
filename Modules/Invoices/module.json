@@ -1,0 +1,17 @@
+{
+    "name": "Invoices",
+    "alias": "invoices",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Clients",
+        "Payments",
+        "Products",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Invoices\\Providers\\InvoicesServiceProvider"
+    ],
+    "files": []
+}

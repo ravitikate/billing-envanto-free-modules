@@ -1,0 +1,15 @@
+{
+    "name": "Employees",
+    "alias": "employees",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Projects",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Employees\\Providers\\EmployeesServiceProvider"
+    ],
+    "files": []
+}

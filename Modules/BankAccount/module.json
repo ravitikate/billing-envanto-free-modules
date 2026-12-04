@@ -1,0 +1,14 @@
+{
+    "name": "BankAccount",
+    "alias": "bankaccount",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\BankAccount\\Providers\\BankAccountServiceProvider"
+    ],
+    "files": []
+}

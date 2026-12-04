@@ -1,0 +1,19 @@
+{
+    "name": "Projects",
+    "alias": "projects",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Clients",
+        "Employees",
+        "Purchase",
+        "Products",
+        "Contracts",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Projects\\Providers\\ProjectsServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Estimates",
+    "alias": "estimates",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Clients",
+        "Invoices",
+        "Products",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Estimates\\Providers\\EstimatesServiceProvider"
+    ],
+    "files": []
+}

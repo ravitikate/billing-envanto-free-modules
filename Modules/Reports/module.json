@@ -1,0 +1,24 @@
+{
+    "name": "Reports",
+    "alias": "reports",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Attendance",
+        "BankAccount",
+        "Clients",
+        "Contracts",
+        "Employees",
+        "Invoices",
+        "Orders",
+        "Products",
+        "Projects",
+        "Purchase",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Reports\\Providers\\ReportsServiceProvider"
+    ],
+    "files": []
+}

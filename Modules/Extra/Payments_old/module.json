@@ -1,0 +1,16 @@
+{
+    "name": "Payments",
+    "alias": "payments",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Invoices",
+        "BankAccount",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Payments\\Providers\\PaymentsServiceProvider"
+    ],
+    "files": []
+}

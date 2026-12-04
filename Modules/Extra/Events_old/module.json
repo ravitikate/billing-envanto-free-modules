@@ -1,0 +1,15 @@
+{
+    "name": "Events",
+    "alias": "events",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Employees",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Events\\Providers\\EventsServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Notices",
+    "alias": "notices",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Notices\\Providers\\NoticesServiceProvider"
+    ],
+    "files": []
+}

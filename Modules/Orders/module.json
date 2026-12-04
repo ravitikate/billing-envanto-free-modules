@@ -1,0 +1,18 @@
+{
+    "name": "Orders",
+    "alias": "orders",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Clients",
+        "Invoices",
+        "Payments",
+        "Products",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Orders\\Providers\\OrdersServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Leads",
+    "alias": "leads",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [
+        "Clients",
+        "Products",
+        "RolesPermissions"
+    ],
+    "providers": [
+        "Modules\\Leads\\Providers\\LeadsServiceProvider"
+    ],
+    "files": []
+}

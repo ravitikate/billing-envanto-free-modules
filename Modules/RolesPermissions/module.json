@@ -1,0 +1,12 @@
+{
+    "name": "RolesPermissions",
+    "alias": "rolespermissions",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "requires": [],
+    "providers": [
+        "Modules\\RolesPermissions\\Providers\\RolesPermissionsServiceProvider"
+    ],
+    "files": []
+}
