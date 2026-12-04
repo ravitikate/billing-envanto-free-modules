@@ -574,7 +574,6 @@ class CreditNoteController extends AccountBaseController
      * @param Request $request
      * @param int $id
      * @return array|string[]
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function applyInvoiceCredit(Request $request, $id)
     {

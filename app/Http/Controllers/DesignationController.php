@@ -111,7 +111,6 @@ class DesignationController extends AccountBaseController
      * @param UpdateRequest $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
 
     public function update(UpdateRequest $request, $id)

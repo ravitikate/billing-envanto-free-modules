@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        @if (in_array('admin', user_roles()) && $checkListCompleted < $checkListTotal && App::environment('codecanyon'))
+        @if (in_array('admin', user_roles()) && $checkListCompleted < $checkListTotal && App::environment('vertscend'))
             <div class="ml-3 d-none d-lg-block d-md-block">
                 <span class="f-12 mb-1"><a href="{{ route('checklist') }}" class="text-lightest ">
                         @lang('modules.accountSettings.setupProgress')</a>

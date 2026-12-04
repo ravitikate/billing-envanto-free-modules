@@ -40,7 +40,6 @@ class TimeLogSettingController extends AccountBaseController
     /**
      * @param UpdateTimeLog $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(UpdateTimeLog $request)
     {

@@ -144,7 +144,7 @@ class FortifyServiceProvider extends ServiceProvider
 
             $this->checkMigrateStatus();
             $globalSetting = $this->getGlobalSetting();
-            // Is worksuite
+            // Apply the single-tenant app behavior.
             $company = Company::withCount('users')->first();
             $this->setLocaleFromGlobalSetting($globalSetting);
 
@@ -189,7 +189,7 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::registerView(function () {
 
-            // ISWORKSUITE
+            // Apply the single-tenant app behavior.
             $company = Company::first();
             $globalSetting = $this->getGlobalSetting();
 

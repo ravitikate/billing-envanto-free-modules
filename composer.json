@@ -5,7 +5,7 @@
     "keywords": [
         "framework",
         "laravel",
-        "worksuite"
+        "vertscend-crm"
     ],
     "license": "MIT",
     "require": {
@@ -22,8 +22,6 @@
         "edujugon/push-notification": "^5.2",
         "eluceo/ical": "^0.16.1",
         "endroid/qr-code": "^5.0",
-        "froiden/laravel-installer": "^1.6",
-        "froiden/laravel-rest-api": "^10.0",
         "google/apiclient": "^2.10",
         "graham-campbell/gitlab": "^7.0",
         "graham-campbell/markdown": "^15.0",
@@ -32,7 +30,6 @@
         "http-interop/http-factory-guzzle": "^1.0",
         "intervention/image": "^2.5",
         "kingflamez/laravelrave": "^4.5",
-        "laravel-lang/lang": "~6.1",
         "laravel-notification-channels/onesignal": "^2.5",
         "laravel-notification-channels/telegram": "^4.0",
         "laravel-notification-channels/twilio": "^3.3",
@@ -58,7 +55,6 @@
         "opcodesio/log-viewer": "^3.8",
         "paragonie/random_compat": "^9.99",
         "paypal/rest-api-sdk-php": "dev-laravel10",
-        "pcinaglia/laraupdater": "^1.0",
         "psr/http-factory-implementation": "*",
         "pusher/pusher-php-server": "^7.2",
         "quickbooks/v3-php-sdk": "^6.1",

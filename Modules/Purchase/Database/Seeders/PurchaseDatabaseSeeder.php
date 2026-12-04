@@ -27,7 +27,7 @@ class PurchaseDatabaseSeeder extends Seeder
             $this->purchaseSettingSeeder($company->id);
             $this->stockAdjustmentReasonSeeder($company->id);
 
-            if (! App::environment('codecanyon')) {
+            if (! App::environment('vertscend')) {
                 $this->call(VendorsTableSeeder::class, false, ['companyId' => $company->id]);
                 $this->call(PurchaseOrdersTableSeeder::class, false, ['companyId' => $company->id]);
                 $this->call(BillsTableSeeder::class, false, ['companyId' => $company->id]);

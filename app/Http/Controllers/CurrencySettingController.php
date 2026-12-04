@@ -69,7 +69,6 @@ class CurrencySettingController extends AccountBaseController
     /**
      * @param StoreCurrency $request
      * @return array|string[]
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreCurrency $request)
     {

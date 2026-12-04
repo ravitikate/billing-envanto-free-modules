@@ -64,7 +64,6 @@ class StorageSettingController extends AccountBaseController
     /**
      * @param StoreRequest $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreRequest $request)
     {
@@ -164,7 +163,6 @@ class StorageSettingController extends AccountBaseController
     }
 
     /**
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      * @throws FileNotFoundException
      */
     public function moveFilesLocalToAwsS3()

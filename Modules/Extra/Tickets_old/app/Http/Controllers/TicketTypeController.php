@@ -31,7 +31,6 @@ class TicketTypeController extends AccountBaseController
     /**
      * @param StoreTicketType $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTicketType $request)
     {
@@ -66,7 +65,6 @@ class TicketTypeController extends AccountBaseController
      * @param UpdateTicketType $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateTicketType $request, $id)
     {

@@ -57,7 +57,6 @@ class ProjectMemberController extends AccountBaseController
     /**
      * @param StoreProjectMembers $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreProjectMembers $request)
     {

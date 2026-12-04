@@ -92,7 +92,7 @@ class CustomConfigProvider extends ServiceProvider
 
         Config::set('app.name', $setting->global_app_name);
         Config::set('app.global_app_name', $setting->global_app_name);
-        Config::set('app.logo', is_null($setting->light_logo) ? asset('img/worksuite-logo.png') : $this->generateMaskedImageAppUrl('app-logo/' . $setting->light_logo));
+        Config::set('app.logo', is_null($setting->light_logo) ? asset('img/vertscend-logo.svg') : $this->generateMaskedImageAppUrl('app-logo/' . $setting->light_logo));
     }
 
     public function setPushNotification($setting)

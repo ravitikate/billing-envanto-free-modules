@@ -25,7 +25,6 @@ class TaskCommentController extends AccountBaseController
     /**
      * @param StoreTaskComment $request
      * @return mixed
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTaskComment $request)
     {

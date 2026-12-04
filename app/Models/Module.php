@@ -1774,7 +1774,7 @@ class Module extends BaseModel
             /* @phpstan-ignore-line */
             $module->disable();
 
-            $message = 'To activate <strong>' . $module . '</strong> module, minimum version of <b>worksuite application</b> must be greater than equal to <b>' . $parentMinVersion . '</b> But your application version is <b>' . File::get('version.txt') . '</b>. Please upgrade the application to latest version';
+            $message = 'To activate <strong>' . $module . '</strong> module, the minimum version of <b>Vertscend CRM</b> must be greater than or equal to <b>' . $parentMinVersion . '</b>. Your application version is <b>' . File::get('version.txt') . '</b>. Please upgrade the application to the latest version.';
             throw new \Exception($message);
         }
     }

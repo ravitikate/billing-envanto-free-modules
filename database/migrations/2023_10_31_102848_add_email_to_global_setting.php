@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->nullable();
         });
 
-        if (isWorksuite()) {
+        if (isVertscend()) {
             $firstCompany = Company::first();
 
             if ($firstCompany) {

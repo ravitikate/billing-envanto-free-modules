@@ -58,7 +58,6 @@ class DepartmentController extends AccountBaseController
     /**
      * @param StoreDepartment $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreDepartment $request)
     {
@@ -119,7 +118,6 @@ class DepartmentController extends AccountBaseController
      * @param UpdateDepartment $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateDepartment $request, $id)
     {

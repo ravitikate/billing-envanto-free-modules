@@ -11,7 +11,7 @@ use App\Models\Payment as ModelsPayment;
 use App\Traits\MakeOrderInvoiceTrait;
 use App\Traits\MakePaymentTrait;
 use Exception;
-use Froiden\RestAPI\Exceptions\ApiException;
+use App\Exceptions\ApiException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Redirect;

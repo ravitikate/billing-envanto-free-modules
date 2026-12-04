@@ -78,7 +78,7 @@ class Controller extends BaseController
 
             setlocale(LC_TIME, $this->locale . '_' . mb_strtoupper($this->locale));
 
-            if (config('app.env') == 'codecanyon') {
+            if (config('app.env') == 'vertscend') {
                 config(['app.debug' => $this->global->app_debug]);
             }
 

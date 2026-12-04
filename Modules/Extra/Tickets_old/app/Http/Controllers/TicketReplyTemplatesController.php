@@ -31,7 +31,6 @@ class TicketReplyTemplatesController extends AccountBaseController
     /**
      * @param StoreTemplate $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTemplate $request)
     {
@@ -57,7 +56,6 @@ class TicketReplyTemplatesController extends AccountBaseController
      * @param UpdateTemplate $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateTemplate $request, $id)
     {

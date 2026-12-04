@@ -357,18 +357,18 @@ if (!function_exists('user_modules')) {
 
 }
 
-if (!function_exists('worksuite_plugins')) {
+if (!function_exists('vertscend_plugins')) {
 
     // @codingStandardsIgnoreLine
-    function worksuite_plugins()
+    function vertscend_plugins()
     {
 
-        if (!cache()->has('worksuite_plugins')) {
+        if (!cache()->has('vertscend_plugins')) {
             $plugins = \Nwidart\Modules\Facades\Module::allEnabled();
-            cache(['worksuite_plugins' => array_keys($plugins)]);
+            cache(['vertscend_plugins' => array_keys($plugins)]);
         }
 
-        return cache('worksuite_plugins');
+        return cache('vertscend_plugins');
     }
 
 }
@@ -972,20 +972,20 @@ if (!function_exists('can_upload')) {
 
 }
 
-if (!function_exists('isWorksuiteSaas')) {
+if (!function_exists('isVertscendSaas')) {
 
-    function isWorksuiteSaas()
+    function isVertscendSaas()
     {
-        return strtolower(config('app.app_name')) === 'worksuite-saas';
+        return strtolower(config('app.app_name')) === 'vertscend-saas';
     }
 
 }
 
-if (!function_exists('isWorksuite')) {
+if (!function_exists('isVertscend')) {
 
-    function isWorksuite()
+    function isVertscend()
     {
-        return strtolower(config('app.app_name')) === 'worksuite';
+        return strtolower(config('app.app_name')) === 'vertscend';
     }
 
 }
@@ -994,7 +994,7 @@ if (!function_exists('showId')) {
 
     function showId()
     {
-        return isWorksuite();
+        return isVertscend();
     }
 
 }
@@ -1060,7 +1060,7 @@ if (!function_exists('getDomain')) {
     function getDomain($host = false)
     {
         if (!$host) {
-            $host = $_SERVER['SERVER_NAME'] ?? 'worksuite-saas.test';
+            $host = $_SERVER['SERVER_NAME'] ?? 'vertscend-saas.test';
         }
 
         $shortDomain = config('app.short_domain_name');

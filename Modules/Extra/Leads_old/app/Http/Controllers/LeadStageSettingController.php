@@ -33,7 +33,6 @@ class LeadStageSettingController extends AccountBaseController
     /**
      * @param StoreLeadStatus $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreLeadStage $request)
     {
@@ -90,7 +89,6 @@ class LeadStageSettingController extends AccountBaseController
      * @param UpdateLeadStatus $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateLeadStage $request, $id)
     {

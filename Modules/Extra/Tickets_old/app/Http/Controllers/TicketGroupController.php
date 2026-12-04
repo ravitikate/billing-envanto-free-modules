@@ -31,7 +31,6 @@ class TicketGroupController extends AccountBaseController
     /**
      * @param StoreTicketGroup $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTicketGroup $request)
     {

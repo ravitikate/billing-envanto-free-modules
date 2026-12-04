@@ -88,7 +88,6 @@ class PaymentGatewayCredentialController extends AccountBaseController
 
     /**
      * @throws \Illuminate\Auth\Access\AuthorizationException
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateGatewayCredentials $request, $id)
     {

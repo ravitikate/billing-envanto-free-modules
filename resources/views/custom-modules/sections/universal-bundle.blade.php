@@ -14,7 +14,7 @@
                             <input type="checkbox" class="custom-control-input change-module-status"
                                    id="module-{{ $universalBundle }}"
                                    data-module-name="{{ $universalBundle }}"
-                                   @checked(in_array($universalBundle, $worksuitePlugins))>
+                                   @checked(in_array($universalBundle, $vertscendPlugins))>
                             <label class="custom-control-label cursor-pointer"
                                    for="module-{{ $universalBundle }}"></label>
                         </div>

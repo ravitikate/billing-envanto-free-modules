@@ -44,7 +44,6 @@ class LanguageSettingController extends AccountBaseController
      * @param Request $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     // phpcs:ignore
     public function update(Request $request, $id)

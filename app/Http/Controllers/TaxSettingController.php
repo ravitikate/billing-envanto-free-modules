@@ -59,7 +59,6 @@ class TaxSettingController extends AccountBaseController
     /**
      * @param StoreTax $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTax $request)
     {
@@ -80,7 +79,6 @@ class TaxSettingController extends AccountBaseController
      * @param UpdateTax $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateTax $request, $id)
     {

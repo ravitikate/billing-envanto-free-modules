@@ -66,7 +66,6 @@ class ContractRenewController extends AccountBaseController
      * @param Request $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(Request $request, $id)
     {
@@ -84,7 +83,6 @@ class ContractRenewController extends AccountBaseController
     }
 
     /**
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function destroy($id)
     {

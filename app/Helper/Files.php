@@ -7,7 +7,7 @@ use App\Models\FileStorage;
 use App\Models\StorageSetting;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Froiden\RestAPI\Exceptions\ApiException;
+use App\Exceptions\ApiException;
 use Intervention\Image\ImageManagerStatic as Image;
 
 class Files

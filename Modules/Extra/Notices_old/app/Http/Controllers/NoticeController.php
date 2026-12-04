@@ -56,7 +56,6 @@ class NoticeController extends AccountBaseController
     /**
      * @param StoreNotice $request
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreNotice $request)
     {
@@ -157,7 +156,6 @@ class NoticeController extends AccountBaseController
      * @param StoreNotice $request
      * @param int $id
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreNotice $request, $id)
     {

@@ -20,7 +20,7 @@ class OrganisationSettingsTableSeeder extends Seeder
     {
         $defaultDriver = config('session.driver') == 'database' ? 'database' : 'file';
 
-        $appName = 'Worksuite';
+        $appName = 'Vertscend CRM';
 
         $globalSetting = new GlobalSetting();
         $globalSetting->global_app_name = $appName;
@@ -46,13 +46,13 @@ class OrganisationSettingsTableSeeder extends Seeder
         $setting->company_email = 'company@email.com';
         $setting->company_phone = '1234567891';
         $setting->address = 'Your Company address here';
-        $setting->website = 'https://worksuite.biz';
+        $setting->website = 'https://vertscend.in';
         $setting->date_format = 'd-m-Y';
 
         $setting->save();
 
 
-        if (!App::environment('codecanyon')) {
+        if (!App::environment('vertscend')) {
             $seedCount = config('app.extra_company_seed_count');
 
             for ($i = 0; $i < $seedCount; $i++) {
@@ -67,7 +67,7 @@ class OrganisationSettingsTableSeeder extends Seeder
                     'company_phone' => fake()->phoneNumber(),
                     'address' => fake()->address(),
                     'created_at' => fake()->dateTimeBetween(now()->subMonths(5), now()),
-                    'website' => 'https://worksuite.biz',
+                    'website' => 'https://vertscend.in',
                 ]);
             }
         }

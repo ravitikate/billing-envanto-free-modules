@@ -2,7 +2,7 @@
 
 namespace App\Exceptions;
 
-use Froiden\RestAPI\Exceptions\ApiException;
+use App\Exceptions\ApiException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\App;
@@ -41,7 +41,7 @@ class Handler extends ExceptionHandler
     {
 
         $this->renderable(function (ApiException $e, $request) {
-            return response()->json($e, 403);
+            return response()->json($e, $e->getStatusCode());
         });
 
         $this->reportable(function (Throwable $e) {

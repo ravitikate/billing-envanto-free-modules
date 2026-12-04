@@ -3,9 +3,9 @@
     <div class="row">
         <div class="col-sm-12" id="alert">
             @if ($smtpSetting->mail_driver == 'smtp')
-                @if(!app()->environment(['codecanyon','demo']))
+                @if(!app()->environment(['vertscend','demo']))
                     <x-alert type="danger" icon="info-circle">
-                        It seems you have changed the <code class="font-weight-bold">APP_ENV=codecanyon</code> to
+                        It seems you have changed the <code class="font-weight-bold">APP_ENV=vertscend</code> to
                         something else in <code>.env</code> file.
                         Please do not change it, otherwise below SMTP details won't be taken from here.
                     </x-alert>
@@ -118,7 +118,7 @@
                 </x-slot>
             </x-forms.input-group>
         </div>
-        @if (isWorksuiteSaas())
+        @if (isVertscendSaas())
             <div class="col-lg-6 col-md-6 smtp_div">
                 <x-forms.select fieldId="email_verified" :fieldLabel="__('modules.emailSettings.emailVerified')"
                                 fieldName="email_verified" fieldRequired="true" :popover="__('modules.emailSettings.emailVerifiedInfo')">

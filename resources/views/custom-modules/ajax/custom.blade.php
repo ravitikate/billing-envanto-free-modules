@@ -24,7 +24,7 @@
                 <td class="text-right">
                     <div class="custom-control custom-switch ml-2 d-inline-block" data-toggle="tooltip"
                          data-original-title="@lang('app.moduleSwitchMessage', ['name' => $module])">
-                        <input type="checkbox" @checked(in_array($module, $worksuitePlugins))
+                        <input type="checkbox" @checked(in_array($module, $vertscendPlugins))
                                class="custom-control-input change-module-status"
                                id="module-{{ $key }}" data-module-name="{{ $module }}">
                         <label class="custom-control-label cursor-pointer" for="module-{{ $key }}"></label>

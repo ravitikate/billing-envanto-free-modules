@@ -28,7 +28,6 @@ class TicketChannelController extends AccountBaseController
     /**
      * @param StoreTicketChannel $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTicketChannel $request)
     {
@@ -61,7 +60,6 @@ class TicketChannelController extends AccountBaseController
      * @param UpdateTicketChannel $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateTicketChannel $request, $id)
     {

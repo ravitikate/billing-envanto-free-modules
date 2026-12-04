@@ -175,7 +175,6 @@ class EmployeeController extends AccountBaseController
     /**
      * @param StoreRequest $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreRequest $request)
     {
@@ -418,7 +417,6 @@ class EmployeeController extends AccountBaseController
      * @param UpdateRequest $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function update(UpdateRequest $request, $id)

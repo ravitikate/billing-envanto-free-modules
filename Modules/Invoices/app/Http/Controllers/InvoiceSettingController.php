@@ -85,7 +85,6 @@ class InvoiceSettingController extends AccountBaseController
     /**
      * @param UpdateInvoiceSetting $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function update(UpdateInvoiceSetting $request)

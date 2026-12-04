@@ -45,7 +45,6 @@ class ProjectMilestoneController extends AccountBaseController
     /**
      * @param StoreMilestone $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreMilestone $request)
     {
@@ -92,7 +91,6 @@ class ProjectMilestoneController extends AccountBaseController
      * @param StoreMilestone $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreMilestone $request, $id)
     {

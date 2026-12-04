@@ -38,7 +38,7 @@ trait SocialAuthSettings
 
     private function updateMainAppUrl($url)
     {
-        if (isWorksuiteSaas() && module_enabled('Subdomain')) {
+        if (isVertscendSaas() && module_enabled('Subdomain')) {
             $appUrl = config('app.main_app_url');
             $appUrl = str($appUrl)->after('://')->before('/');
             $currentUrl = str(url('/'))->after('://')->before('/');

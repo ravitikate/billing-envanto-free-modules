@@ -133,7 +133,7 @@
                                  :text="__('app.menu.moduleSettings')"/>
         @endif
 
-        @if(isWorksuite())
+        @if(isVertscend())
             @if (user()->permission('manage_storage_setting') == 'all')
                 <x-setting-menu-item :active="$activeMenu" menu="storage_settings"
                                      :href="route('storage-settings.index')"
@@ -180,7 +180,7 @@
             @endif
         @endif
 
-        @foreach (worksuite_plugins() as $item)
+        @foreach (vertscend_plugins() as $item)
             @includeIf(strtolower($item).'::sections.setting-sidebar')
         @endforeach
 

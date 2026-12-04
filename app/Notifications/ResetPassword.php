@@ -97,7 +97,7 @@ class ResetPassword extends BaseNotification
 
         $this->company = $notifiable->company;
 
-        if (isWorksuiteSaas()) {
+        if (isVertscendSaas()) {
             $this->company = $notifiable->user->company;
         }
 

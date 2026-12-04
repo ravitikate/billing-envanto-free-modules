@@ -41,7 +41,6 @@ class OfflinePaymentSettingController extends AccountBaseController
     /**
      * @param StoreRequest $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreRequest $request)
     {
@@ -70,7 +69,6 @@ class OfflinePaymentSettingController extends AccountBaseController
      * @param UpdateRequest $request
      * @param int $id
      * @return array|string[]
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateRequest $request, $id)
     {

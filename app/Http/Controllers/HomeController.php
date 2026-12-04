@@ -43,12 +43,10 @@ use App\Models\PipelineStage;
 use App\Models\LeadCustomForm;
 use App\Models\TaskboardColumn;
 use App\Models\TicketCustomForm;
-use Froiden\RestAPI\ApiResponse;
 use App\Traits\EmployeeDashboard;
 use Illuminate\Support\Facades\DB;
 use App\Models\ProjectTimeLogBreak;
 use Illuminate\Support\Facades\App;
-use Nwidart\Modules\Facades\Module;
 use App\Traits\UniversalSearchTrait;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -878,47 +876,6 @@ class HomeController extends Controller
         }
 
         return Reply::success(__('messages.ticketCreateSuccess'));
-    }
-
-    public function installedModule()
-    {
-        $message = '';
-        $plugins = Module::allEnabled();
-        /* @phpstan-ignore-line */
-
-        $applicationVersion = trim(
-            preg_replace(
-                '/\s\s+/',
-                ' ',
-                !file_exists(File::get(public_path() . '/version.txt')) ? File::get(public_path() . '/version.txt') : '0'
-            )
-        );
-        $enableModules = [];
-        $enableModules['application'] = 'worksuite';
-        $enableModules['version'] = $applicationVersion;
-        $enableModules['worksuite'] = $applicationVersion;
-
-        foreach ($plugins as $plugin) {
-            $enableModules[$plugin->getName()] = trim(
-                preg_replace(
-                    '/\s\s+/',
-                    ' ',
-                    !file_exists(File::get($plugin->getPath() . '/version.txt')) ? File::get($plugin->getPath() . '/version.txt') : '0'
-                )
-            );
-        }
-
-        if (((int)str_replace('.', '', $enableModules['RestAPI'])) < 110) {
-            $message .= 'Please update Rest API module greater then 1.1.0 version';
-        }
-
-        if (((int)str_replace('.', '', $enableModules['worksuite'])) < 400) {
-            $message .= 'Please update' . config('app.name') . ' greater then 4.0.0 version';
-        }
-
-        $enableModules['message'] = $message;
-
-        return ApiResponse::make('Plugin data fetched successfully', $enableModules);
     }
 
     public function proposal($hash)

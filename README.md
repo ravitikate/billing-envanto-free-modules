@@ -1,4 +1,8 @@
-# Readme for worksuite
+# Vertscend CRM
+
+## First-time setup
+
+Install the Composer dependencies, configure the web server to serve the `public/` directory, and open `/install` in a browser. The setup wizard checks PHP extensions and directory permissions, saves the MySQL connection settings, and runs migrations and seeders. It does not drop existing tables. On success, it creates `storage/installed` and disables the setup routes.
 
 ## Building module packages
 

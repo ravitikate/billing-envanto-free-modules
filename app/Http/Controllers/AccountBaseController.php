@@ -95,7 +95,7 @@ class AccountBaseController extends Controller
         $this->unreadNotificationCount = count($this->user?->unreadNotifications);
         $this->stickyNotes = $this->user->sticky;
 
-        $this->worksuitePlugins = worksuite_plugins();
+        $this->vertscendPlugins = vertscend_plugins();
 
         $this->checkListTotal = GlobalSetting::CHECKLIST_TOTAL;
 

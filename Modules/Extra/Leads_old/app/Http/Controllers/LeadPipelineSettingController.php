@@ -34,7 +34,6 @@ class LeadPipelineSettingController extends AccountBaseController
     /**
      * @param StoreLeadStatus $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreLeadPipeline $request)
     {
@@ -67,7 +66,6 @@ class LeadPipelineSettingController extends AccountBaseController
      * @param UpdateLeadStatus $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateLeadPipeline $request, $id)
     {

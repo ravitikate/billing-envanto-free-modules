@@ -24,7 +24,6 @@ class ProductCategoryController extends AccountBaseController
     /**
      * @param StoreProductCategory $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreProductCategory $request)
     {
@@ -42,7 +41,6 @@ class ProductCategoryController extends AccountBaseController
      * @param StoreProductCategory $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreProductCategory $request, $id)
     {

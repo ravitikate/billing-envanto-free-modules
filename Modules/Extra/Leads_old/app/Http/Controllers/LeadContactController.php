@@ -197,7 +197,6 @@ class LeadContactController extends AccountBaseController
     /**
      * @param StoreRequest $request
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreRequest $request)
     {
@@ -313,7 +312,6 @@ class LeadContactController extends AccountBaseController
      * @param UpdateRequest $request
      * @param int $id
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateRequest $request, $id)
     {

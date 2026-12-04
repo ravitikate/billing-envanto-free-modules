@@ -237,7 +237,6 @@ class ProductController extends AccountBaseController
      * @param  UpdateProductRequest $request
      * @param  int                  $id
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateProductRequest $request, $id)
     {

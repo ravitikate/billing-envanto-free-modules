@@ -36,7 +36,6 @@ class SubTaskController extends AccountBaseController
     /**
      * @param StoreSubTask $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreSubTask $request)
     {
@@ -105,7 +104,6 @@ class SubTaskController extends AccountBaseController
      * @param StoreSubTask $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreSubTask $request, $id)
     {

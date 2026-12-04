@@ -68,7 +68,6 @@ class SecuritySettingController extends AccountBaseController
      * @param UpdateGoogleCaptchaSetting $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     //phpcs:ignore
     public function update(UpdateGoogleCaptchaSetting $request, $id)

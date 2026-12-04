@@ -16,7 +16,7 @@ class EnsureTranslationToken
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (isWorksuite()) {
+        if (isVertscend()) {
             //            abort_403(!(user()->permission('manage_language_setting') == 'all'));
         }
 

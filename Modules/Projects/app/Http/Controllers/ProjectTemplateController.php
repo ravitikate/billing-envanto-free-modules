@@ -66,7 +66,6 @@ class ProjectTemplateController extends AccountBaseController
     /**
      * @param StoreProject $request
      * @return mixed|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreProject $request)
     {
@@ -203,7 +202,6 @@ class ProjectTemplateController extends AccountBaseController
      * @param StoreProject $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreProject $request, $id)
     {

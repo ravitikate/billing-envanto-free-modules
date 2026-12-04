@@ -106,7 +106,7 @@ class CompanyObserver
 
         // IsRunningInConsoleOrSeeding is added to prevent running seeder
         // for the case of running company migration before having global_settings table
-        if ($company->id === 1 && isWorksuite() && !isRunningInConsoleOrSeeding()) {
+        if ($company->id === 1 && isVertscend() && !isRunningInConsoleOrSeeding()) {
             $global = GlobalSetting::first();
             $global->email = $company->company_email;
             $global->global_app_name = $company->app_name;

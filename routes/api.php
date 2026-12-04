@@ -11,7 +11,3 @@
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
-ApiRoute::group(['namespace' => 'App\Http\Controllers'], function () {
-    ApiRoute::get('purchased-module', ['as' => 'api.purchasedModule', 'uses' => 'HomeController@installedModule']);
-});

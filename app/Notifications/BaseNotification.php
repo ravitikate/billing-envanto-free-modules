@@ -64,7 +64,7 @@ class BaseNotification extends Notification implements ShouldQueue
         Config::set('app.name', $companyName);
 
         // If the application is Worksuite, return the mail message with SMTP settings
-        if (isWorksuite()) {
+        if (isVertscend()) {
             return $build->from($companyEmail, $companyName);
         }
 

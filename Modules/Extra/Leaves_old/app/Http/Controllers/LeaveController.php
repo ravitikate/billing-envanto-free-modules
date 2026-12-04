@@ -100,7 +100,6 @@ class LeaveController extends AccountBaseController
     /**
      * @param StoreLeave $request
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreLeave $request)
     {
@@ -359,7 +358,6 @@ class LeaveController extends AccountBaseController
      * @param UpdateLeave $request
      * @param int $id
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateLeave $request, $id)
     {

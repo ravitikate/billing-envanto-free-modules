@@ -20,7 +20,7 @@ return new class extends Migration {
 
         // This is done for existing customers whose record for now in database is null for company
         // due to some issues in previous version
-        if ($companies->isNotEmpty() && isWorksuite()) {
+        if ($companies->isNotEmpty() && isVertscend()) {
             foreach ($tables as $table) {
                 if (Schema::hasColumn($table, 'company_id')) {
                     DB::table($table)->whereNull('company_id')->update(['company_id' => 1]);

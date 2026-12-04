@@ -3,7 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Company;
-use Froiden\RestAPI\Exceptions\ApiException;
+use App\Exceptions\ApiException;
 use Illuminate\Support\Facades\Config;
 
 trait PaymentGatewayTrait

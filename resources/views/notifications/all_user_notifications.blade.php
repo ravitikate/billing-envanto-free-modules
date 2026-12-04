@@ -13,7 +13,7 @@
                         @include('notifications.'.$userType.'.'.\Illuminate\Support\Str::snake(class_basename($notification->type)))
                     @endif
 
-                    @foreach ($worksuitePlugins as $item)
+                    @foreach ($vertscendPlugins as $item)
                         @if(view()->exists($item.'::notifications.'.\Illuminate\Support\Str::snake(class_basename($notification->type))))
                             @include($item.'::notifications.'.\Illuminate\Support\Str::snake(class_basename($notification->type)))
                         @endif

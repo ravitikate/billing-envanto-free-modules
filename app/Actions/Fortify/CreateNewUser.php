@@ -27,10 +27,9 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input)
     {
-        // Is worksuite
         $company = Company::first();
 
-        if ((!$company->allow_client_signup) || isWorksuiteSaas()) {
+        if ((!$company->allow_client_signup) || isVertscendSaas()) {
             return abort(403, __('messages.clientSignUpDisabledByAdmin'));
         }
 

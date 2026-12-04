@@ -46,7 +46,7 @@ class UpdateRequest extends CoreRequest
             'contract_end_date' => 'nullable|date_format:"' . $setting->date_format . '"|after_or_equal:joining_date',
         ];
 
-        // if (isWorksuite()) {
+        // if (isVertscend()) {
         //     $rules['email'] = 'required|max:100|email:rfc,strict|unique:users,email,'.$this->route('employee').',id,company_id,' . company()->id;
         // }
 

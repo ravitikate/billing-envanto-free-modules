@@ -343,7 +343,6 @@ class TaskBoardController extends AccountBaseController
     /**
      * @param StoreTaskBoard $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTaskBoard $request)
     {
@@ -614,7 +613,6 @@ class TaskBoardController extends AccountBaseController
      * @param UpdateTaskBoard $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
 
     public function update(UpdateTaskBoard $request, $id)

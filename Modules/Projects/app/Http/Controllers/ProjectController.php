@@ -481,7 +481,6 @@ class ProjectController extends AccountBaseController
      * @param UpdateProject $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateProject $request, $id)
     {

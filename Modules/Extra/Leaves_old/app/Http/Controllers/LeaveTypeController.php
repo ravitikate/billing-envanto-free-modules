@@ -37,7 +37,6 @@ class LeaveTypeController extends AccountBaseController
     /**
      * @param StoreLeaveType $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreLeaveType $request)
     {

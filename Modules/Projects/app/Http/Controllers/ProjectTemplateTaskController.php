@@ -69,7 +69,6 @@ class ProjectTemplateTaskController extends AccountBaseController
     /**
      * @param StoreTask $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreTask $request)
     {
@@ -162,7 +161,6 @@ class ProjectTemplateTaskController extends AccountBaseController
      * @param StoreTask $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(StoreTask $request, $id)
     {

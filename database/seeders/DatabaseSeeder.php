@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($companies as $company) {
 
-            if (!App::environment('codecanyon')) {
+            if (!App::environment('vertscend')) {
                 $this->call(DepartmentTableSeeder::class, false, ['companyId' => $company->id]);
                 $this->call(UsersTableSeeder::class, false, ['companyId' => $company->id]);
                 $this->call(BankAccountSeeder::class, false, ['companyId' => $company->id]);
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             $this->call(EmployeePermissionSeeder::class, false, ['companyId' => $company->id]);
         }
 
-        if (!App::environment('codecanyon')) {
+        if (!App::environment('vertscend')) {
             Artisan::call('sync-user-permissions all');
         }
 

@@ -18,7 +18,7 @@ class SmtpSettingsSeeder extends Seeder
         $smtp->mail_host = 'smtp.gmail.com';
         $smtp->mail_port = '465';
         $smtp->mail_username = 'myemail@gmail.com';
-        $smtp->mail_from_name = 'Worksuite';
+        $smtp->mail_from_name = 'Vertscend CRM';
         $smtp->mail_encryption = 'ssl';
         $smtp->save();
     }

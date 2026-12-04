@@ -28,7 +28,6 @@ class ProductSubCategoryController extends AccountBaseController
     /**
      * @param StoreProductSubCategory $request
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreProductSubCategory $request)
     {

@@ -13,7 +13,6 @@ class ProjectFileController extends AccountBaseController
     /**
      * @param Request $request
      * @return mixed|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(Request $request)
     {

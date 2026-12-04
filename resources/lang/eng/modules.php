@@ -1217,7 +1217,7 @@ return array(
         'systemDetails' => 'System Details',
         'updateTitle' => 'Update To New Version',
         'updateDatabase' => 'Update Database',
-        'fileReplaceAlert' => 'To update the worksuite to the new version check documentation for the instructions.',
+        'fileReplaceAlert' => 'To update Vertscend CRM to the new version, check the documentation for instructions.',
         'updateDatabaseButton' => 'Click to update database',
         'newUpdate' => 'New update available',
         'updateNow' => 'Update Now',

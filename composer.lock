@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "43e50425d64eb0595082fc6c9eff037a",
+    "content-hash": "911f6189a75236bfffa32245b72d880f",
     "packages": [
         {
             "name": "apimatic/jsonmapper",
@@ -2752,91 +2752,6 @@
             "time": "2023-12-01T16:26:39+00:00"
         },
         {
-            "name": "froiden/laravel-installer",
-            "version": "1.9.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Froiden/laravel-installer.git",
-                "reference": "ed1968f79cc35631d44e42d064353e5a32111c9c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Froiden/laravel-installer/zipball/ed1968f79cc35631d44e42d064353e5a32111c9c",
-                "reference": "ed1968f79cc35631d44e42d064353e5a32111c9c",
-                "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/functions.php"
-                ],
-                "psr-4": {
-                    "Froiden\\LaravelInstaller\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ajay Kumar Choudhary",
-                    "email": "ajay@froiden.com"
-                }
-            ],
-            "description": "Laravel web installer",
-            "support": {
-                "issues": "https://github.com/Froiden/laravel-installer/issues",
-                "source": "https://github.com/Froiden/laravel-installer/tree/1.9.0"
-            },
-            "time": "2024-02-10T05:44:39+00:00"
-        },
-        {
-            "name": "froiden/laravel-rest-api",
-            "version": "10.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Froiden/laravel-rest-api.git",
-                "reference": "36792642e965b6c996f278b3a560ba6fd47ee7eb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Froiden/laravel-rest-api/zipball/36792642e965b6c996f278b3a560ba6fd47ee7eb",
-                "reference": "36792642e965b6c996f278b3a560ba6fd47ee7eb",
-                "shasum": ""
-            },
-            "require": {
-                "laravel/framework": "5.6.*|5.7.*|5.8.*|6.*|7.*|8.*|9.*|10.*"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Froiden\\RestAPI\\": "src",
-                    "Froiden\\RestAPI\\Tests\\": "tests"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Shashank Jain",
-                    "email": "shashank@froiden.com"
-                },
-                {
-                    "name": "Ajay Kumar Choudhary",
-                    "email": "ajay@froiden.com"
-                }
-            ],
-            "description": "Powerful RestAPI plugin for Laravel framework",
-            "support": {
-                "issues": "https://github.com/Froiden/laravel-rest-api/issues",
-                "source": "https://github.com/Froiden/laravel-rest-api/tree/10.0.2"
-            },
-            "time": "2023-06-13T08:17:53+00:00"
-        },
-        {
             "name": "fruitcake/php-cors",
             "version": "v1.3.0",
             "source": {
@@ -4922,52 +4837,6 @@
                 }
             ],
             "time": "2024-02-16T16:06:16+00:00"
-        },
-        {
-            "name": "laravel-lang/lang",
-            "version": "6.1.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Laravel-Lang/lang.git",
-                "reference": "18a7845e813e737a56a7f164301d5014b536950c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/lang/zipball/18a7845e813e737a56a7f164301d5014b536950c",
-                "reference": "18a7845e813e737a56a7f164301d5014b536950c",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*"
-            },
-            "suggest": {
-                "andrey-helldar/laravel-lang-publisher": "Easy installation and update of translation files for your project",
-                "arcanedev/laravel-lang": "Translations manager and checker for Laravel 5",
-                "overtrue/laravel-lang": "Command to add languages in your project"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "caouecs",
-                    "email": "caouecs@caouecs.net"
-                }
-            ],
-            "description": "Languages for Laravel",
-            "keywords": [
-                "lang",
-                "languages",
-                "laravel",
-                "lpm"
-            ],
-            "support": {
-                "issues": "https://github.com/Laravel-Lang/lang/issues",
-                "source": "https://github.com/Laravel-Lang/lang/tree/6.1.4"
-            },
-            "time": "2020-07-13T14:35:32+00:00"
         },
         {
             "name": "laravel-notification-channels/onesignal",
@@ -9512,62 +9381,6 @@
                 "source": "https://github.com/Froiden/PayPal-PHP-SDK/tree/laravel10"
             },
             "time": "2023-04-06T06:19:54+00:00"
-        },
-        {
-            "name": "pcinaglia/laraupdater",
-            "version": "1.0.3.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pietrocinaglia/laraupdater.git",
-                "reference": "ad268f0d88d108fe6d2282008cbcddc5d84dd966"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pietrocinaglia/laraupdater/zipball/ad268f0d88d108fe6d2282008cbcddc5d84dd966",
-                "reference": "ad268f0d88d108fe6d2282008cbcddc5d84dd966",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.0.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "pcinaglia\\laraupdater\\LaraUpdaterServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "pcinaglia\\laraupdater\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Pietro Cinaglia",
-                    "homepage": "https://github.com/pietrocinaglia",
-                    "role": "Software Engineer."
-                }
-            ],
-            "description": "LaraUpdater allows your Laravel application to auto-update itself.",
-            "homepage": "https://github.com/pietrocinaglia/laraupdater",
-            "keywords": [
-                "backup-restore",
-                "laravel",
-                "self-updater",
-                "update-checker",
-                "update-installer"
-            ],
-            "support": {
-                "issues": "https://github.com/pietrocinaglia/laraupdater/issues",
-                "source": "https://github.com/pietrocinaglia/laraupdater/tree/1.0.3.4"
-            },
-            "time": "2023-02-04T13:18:32+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -20924,6 +20737,6 @@
     "platform": {
         "php": "^8.1"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

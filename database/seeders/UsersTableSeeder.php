@@ -164,7 +164,7 @@ class UsersTableSeeder extends Seeder
         /* @phpstan-ignore-line */
         $client->company_name = $faker->company;
         $client->address = $faker->address;
-        $client->website = 'https://worksuite.biz';
+        $client->website = 'https://vertscend.in';
         $client->save();
 
         // Assign Role

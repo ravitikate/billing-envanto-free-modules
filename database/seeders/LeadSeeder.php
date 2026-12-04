@@ -73,7 +73,7 @@ class LeadSeeder extends Seeder
         foreach (range(0, 10) as $number) {
             $leadContact = new Lead();
             $leadContact->company_id = $companyId;
-            $leadContact->website = 'https://worksuite.biz';
+            $leadContact->website = 'https://vertscend.in';
             $leadContact->address = $faker->address;
             $leadContact->client_name = $faker->name;
             $leadContact->company_name = $faker->company;
@@ -89,7 +89,7 @@ class LeadSeeder extends Seeder
         $lead->pipeline_stage_id = $randomStageId;
         $lead->company_id = $companyId;
         $lead->agent_id = $randomLeadId;
-        $lead->name = 'Buying Worksuite';
+        $lead->name = 'Buying Vertscend CRM';
         $lead->value = rand(10000, 99999);
         $lead->currency_id = $currencyID;
         $lead->next_follow_up = 'yes';

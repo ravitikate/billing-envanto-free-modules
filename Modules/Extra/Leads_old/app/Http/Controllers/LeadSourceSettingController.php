@@ -37,7 +37,6 @@ class LeadSourceSettingController extends AccountBaseController
     /**
      * @param StoreLeadSource $request
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function store(StoreLeadSource $request)
     {
@@ -77,7 +76,6 @@ class LeadSourceSettingController extends AccountBaseController
      * @param UpdateLeadSource $request
      * @param int $id
      * @return array|void
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     public function update(UpdateLeadSource $request, $id)
     {

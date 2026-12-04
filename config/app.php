@@ -15,14 +15,12 @@ return [
     |
     */
 
-    // This will determine if the application worksuite or worksuite-saas
-    'app_name' => 'worksuite',
+    'app_name' => 'vertscend',
 
-    'name' => 'Worksuite',
+    'name' => env('APP_NAME', 'Vertscend CRM'),
 
 
-    // We will use this for email copyright message
-    'global_app_name' => 'Worksuite',
+    'global_app_name' => env('APP_NAME', 'Vertscend CRM'),
 
     /*
     |--------------------------------------------------------------------------
@@ -246,11 +244,9 @@ return [
         App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        Froiden\RestAPI\Providers\ApiServiceProvider::class,
         App\Providers\FortifyServiceProvider::class,
         Barryvdh\TranslationManager\ManagerServiceProvider::class,
         Macellan\Zip\ZipServiceProvider::class,
-        Froiden\LaravelInstaller\Providers\LaravelInstallerServiceProvider::class,
     ],
 
     /*
@@ -265,7 +261,6 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
-        'ApiRoute' => Froiden\RestAPI\Facades\ApiRoute::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'Zip' => Macellan\Zip\ZipFacade::class,
         'PDFMerger' => Webklex\PDFMerger\Facades\PDFMergerFacade::class

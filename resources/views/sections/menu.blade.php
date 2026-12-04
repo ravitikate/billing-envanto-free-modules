@@ -120,7 +120,7 @@
                     <x-sub-menu-item :link="route('awards.index')" :text="__('app.menu.appreciation')" />
                 @endif
                 <!-- NAV ITEM - CUSTOM MODULES  -->
-                @foreach ($worksuitePlugins as $item)
+                @foreach ($vertscendPlugins as $item)
                     @includeIf(strtolower($item) . '::sections.hr.sidebar')
                 @endforeach
             </div>
@@ -168,7 +168,7 @@
                 @endif
                 {{-- @endif --}}
                 <!-- NAV ITEM - CUSTOM MODULES  -->
-                @foreach ($worksuitePlugins as $item)
+                @foreach ($vertscendPlugins as $item)
                     @includeIf(strtolower($item) . '::sections.work.sidebar')
                 @endforeach
             </div>
@@ -210,7 +210,7 @@
                     <x-sub-menu-item :link="route('bankaccounts.index')" :text="__('app.menu.bankaccount')" />
                 @endif
                 <!-- NAV ITEM - CUSTOM MODULES  -->
-                @foreach ($worksuitePlugins as $item)
+                @foreach ($vertscendPlugins as $item)
                     @includeIf(strtolower($item) . '::sections.finance.sidebar')
                 @endforeach
             </div>
@@ -321,7 +321,7 @@
     @endif
 
 <!-- NAV ITEM - CUSTOM MODULES  -->
-    @foreach ($worksuitePlugins as $item)
+    @foreach ($vertscendPlugins as $item)
         @includeIf(strtolower($item) . '::sections.sidebar')
     @endforeach
 

@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
-use Froiden\RestAPI\ApiModel;
+use Carbon\Carbon;
+use DateTimeInterface;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 /**
  * App\Models\BaseModel
@@ -13,11 +16,55 @@ use Froiden\RestAPI\ApiModel;
  * @method static \Illuminate\Database\Eloquent\Builder|BaseModel query()
  * @mixin \Eloquent
  */
-class BaseModel extends ApiModel
+class BaseModel extends Model
 {
 
-    // It will be override
+    protected $default = ['id'];
+    protected $filterable = ['id'];
+    protected $hidden = ['created_at', 'updated_at', 'pivot'];
+    protected $guarded = [];
     protected $dates = [];
+    protected $relationAttributes = [];
+    protected $raw = [];
+
+    public static function getTableName()
+    {
+        return (new static())->getTable();
+    }
+
+    public static function getDateFields()
+    {
+        return (new static())->dates;
+    }
+
+    public static function getAppendFields()
+    {
+        return (new static())->getAppends();
+    }
+
+    public static function getDefaultFields()
+    {
+        return (new static())->default;
+    }
+
+    public static function getRelationKeyFields()
+    {
+        return (new static())->relationKeys ?? null;
+    }
+
+    public static function getFilterableFields()
+    {
+        return (new static())->filterable;
+    }
+
+    public static function relationExists($relation): bool
+    {
+        $relationCase = config('api.relation_case', 'snakecase');
+        $model = new static();
+
+        return method_exists($model, $relation)
+            || ($relationCase === 'camelcase' && method_exists($model, Str::camel($relation)));
+    }
 
     public static function options($items, $group = null, $columnName = null): string
     {
@@ -58,6 +105,20 @@ class BaseModel extends ApiModel
         ];
 
         return array_unique(array_merge($this->dates, $defaults));
+    }
+
+    protected function serializeDate(DateTimeInterface $date): string
+    {
+        return $date->format('c');
+    }
+
+    protected function asDateTime($value)
+    {
+        if (is_numeric($value)) {
+            return Carbon::createFromTimestamp($value);
+        }
+
+        return parent::asDateTime($value);
     }
 
 }

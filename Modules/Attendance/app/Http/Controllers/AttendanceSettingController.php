@@ -103,7 +103,6 @@ class AttendanceSettingController extends AccountBaseController
      * @param UpdateAttendanceSetting $request
      * @param int $id
      * @return array
-     * @throws \Froiden\RestAPI\Exceptions\RelatedResourceNotFoundException
      */
     //phpcs:ignore
     public function update(UpdateAttendanceSetting $request, $id)
