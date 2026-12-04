@@ -6,7 +6,6 @@
     "priority": 0,
     "requires": [
         "Clients",
-        "Payments",
         "Products",
         "RolesPermissions"
     ],

@@ -1205,7 +1205,7 @@ return [
         'testDigitaloceanSetting' => 'Test Digitalocean Spaces Settings',
         'testwasabiSetting'       => 'Test Wasabi Storage Settings',
         'testAws'                 => 'Test AWS S3 Upload',
-        'storageSuggestion'       => '<b>Suggestion:</b> Consider using <a href="https://aws.amazon.com/s3" target="_blank">AWS S3</a>, <a href="https://digitalocean.pxf.io/froiden" target="_blank">DigitalOcean Spaces</a>, <a href="https://wasabi.com" target="_blank">Wasabi</a> or <a href="https://min.io/" target="_blank">Minio</a> Storage for an additional layer of security',
+        'storageSuggestion'       => '<b>Suggestion:</b> Consider using <a href="https://aws.amazon.com/s3" target="_blank">AWS S3</a>, <a href="https://www.digitalocean.com/products/spaces" target="_blank">DigitalOcean Spaces</a>, <a href="https://wasabi.com" target="_blank">Wasabi</a> or <a href="https://min.io/" target="_blank">Minio</a> Storage for an additional layer of security',
         'localStorageNote'        => 'means that the files you upload will be stored on your own server within the <b>public/user-uploads</b> directory.',
         'testMinioSetting'        => 'Test Minio Storage Settings',
     ],

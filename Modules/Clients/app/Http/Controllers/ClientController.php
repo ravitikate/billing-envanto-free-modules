@@ -770,6 +770,8 @@ class ClientController extends AccountBaseController
 
     public function payments()
     {
+        abort_if(!module_enabled('Payments') || !class_exists(PaymentsDataTable::class), 404);
+
         $dataTable = new PaymentsDataTable();
         $viewPermission = user()->permission('view_payments');
 

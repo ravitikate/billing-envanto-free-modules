@@ -152,19 +152,6 @@ return array(
     'leaveAlreadyApplied' => 'Leaves are already applied for one or more of the selected dates, do you want to reject it?',
     'rejectIt' => 'Yes, Reject it!',
     'noteAddedSuccess' => 'Note added successfully.',
-    'welcome' => array(
-        'message' => 'Welcome to the setup wizard',
-        'title' => 'Welcome to the installer',
-    ),
-    'title' => 'Laravel installer',
-
-    'next' => 'Following',
-    'finish' => 'Install',
-    'final' => array(
-        'title' => 'Finalized.',
-        'finished' => 'The application has been installed successfully!',
-        'exit' => 'Click here to exit.',
-    ),
     'currency' => array(
         'currencyPosition' => 'This controls the position of the currency symbol. like $1 or 1$ or $ 1 or 1 $',
         'thousandSeparator' => 'This sets the thousand separators of displayed prices. like $10,000 or $1000,0000',

@@ -20,9 +20,9 @@
         </div>
     </div>
 
-    <div class="row @if ($quickbookSetting->status == 0) d-none @endif" id="paypal_details">
+    <div class="row @if ($quickbookSetting->status == 0) d-none @endif" id="quickbooks_details">
         <div class="col-lg-4">
-            <x-forms.select fieldId="paypal_mode" :fieldLabel="__('app.selectEnvironment')" fieldName="environment">
+            <x-forms.select fieldId="quickbooks_mode" :fieldLabel="__('app.selectEnvironment')" fieldName="environment">
                 <option value="Development" @if ($quickbookSetting->environment == 'Development') selected @endif>@lang('app.sandbox')</option>
                 <option value="Production" @if ($quickbookSetting->environment == 'Production') selected @endif>@lang('app.live')</option>
             </x-forms.select>
@@ -32,7 +32,7 @@
             @class([
                 'col-lg-8',
                 'd-none' => ($quickbookSetting->environment == 'Production')
-            ]) id="sandbox_paypal_details">
+            ]) id="sandbox_quickbooks_details">
             <div  class="row">
                 <div class="col-lg-6">
                     <x-forms.text class="mr-0 mr-lg-2 mr-md-2" fieldLabel="Client ID"
@@ -62,7 +62,7 @@
             @class([
                 'col-lg-8',
                 'd-none' => ($quickbookSetting->environment == 'Development')
-            ]) id="live_paypal_details">
+            ]) id="live_quickbooks_details">
             <div class="row">
                 <div class="col-lg-6">
                     <x-forms.text class="mr-0 mr-lg-2 mr-md-2" fieldLabel="Client ID"
@@ -154,12 +154,12 @@ var clipboard = new ClipboardJS('.btn-copy');
     });
 
     $("body").on("change", "#quickbook_status", function (event) {
-        $('#paypal_details').toggleClass('d-none');
+        $('#quickbooks_details').toggleClass('d-none');
     });
 
-    $("body").on("change", "#paypal_mode", function () {
-        $('#sandbox_paypal_details').toggleClass('d-none');
-        $('#live_paypal_details').toggleClass('d-none');
+    $("body").on("change", "#quickbooks_mode", function () {
+        $('#sandbox_quickbooks_details').toggleClass('d-none');
+        $('#live_quickbooks_details').toggleClass('d-none');
     });
 
 

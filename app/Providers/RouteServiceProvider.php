@@ -33,7 +33,6 @@ class RouteServiceProvider extends ServiceProvider
 
             $this->mapPublicRoutes();
             $this->mapSettingRoutes();
-            $this->mapInstallerRoutes();
             $this->mapApiRoutes();
             $this->mapWebRoutes();
 
@@ -107,14 +106,6 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
             ->namespace($this->namespace)
             ->group(base_path('routes/web-settings.php'));
-    }
-
-    protected function mapInstallerRoutes()
-    {
-        Route::middleware('web')
-            ->prefix('install')
-            ->name('installer.')
-            ->group(base_path('routes/installer.php'));
     }
 
 }

@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('vendor/css/all.min.css') }}" defer="defer">
 
     <!-- Template CSS -->
-    <link href="{{ asset('vendor/froiden-helper/helper.css') }}" rel="stylesheet" defer="defer">
+    <link href="{{ asset('vendor/vertscend-helper/helper.css') }}" rel="stylesheet" defer="defer">
     <link type="text/css" rel="stylesheet" media="all" href="{{ asset('css/main.css') }}">
 
     <title>{{ $globalSetting->global_app_name }}</title>

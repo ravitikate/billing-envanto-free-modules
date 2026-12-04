@@ -1,0 +1,1 @@
+Vertscend helper library for AJAX requests.

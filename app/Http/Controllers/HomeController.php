@@ -177,54 +177,6 @@ class HomeController extends Controller
         return view('public-payment.stripe.index', $this->data);
     }
 
-    public function paystackModal(Request $request)
-    {
-        $this->id = $request->id;
-        $this->type = $request->type;
-
-        $data = match ($request->type) {
-            'invoice' => Invoice::findOrFail($request->id),
-            'order' => Order::findOrFail($request->id),
-            default => Invoice::findOrFail($request->id),
-        };
-
-        $this->company = $data->company;
-
-        return view('public-payment.paystack.index', $this->data);
-    }
-
-    public function flutterwaveModal(Request $request)
-    {
-        $this->id = $request->id;
-        $this->type = $request->type;
-
-        return view('public-payment.flutterwave.index', $this->data);
-    }
-
-    public function mollieModal(Request $request)
-    {
-        $this->id = $request->id;
-        $this->type = $request->type;
-
-        $data = match ($request->type) {
-            'invoice' => Invoice::findOrFail($request->id),
-            'order' => Order::findOrFail($request->id),
-            default => Invoice::findOrFail($request->id),
-        };
-
-        $this->company = $data->company;
-
-        return view('public-payment.mollie.index', $this->data);
-    }
-
-    public function authorizeModal(Request $request)
-    {
-        $this->id = $request->id;
-        $this->type = $request->type;
-
-        return view('public-payment.authorize.index', $this->data);
-    }
-
     public function saveStripeDetail(StoreStripeDetail $request)
     {
         $id = $request->invoice_id;

@@ -8,7 +8,7 @@ return new class extends Migration {
 
     /**
      * Run the migrations.
-     * We have changed the file_name as 2018 for the purpose of modules
+     * The timestamp is retained for compatibility with the schema dump.
      *
      * @return void
      */

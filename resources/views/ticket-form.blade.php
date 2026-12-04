@@ -317,7 +317,7 @@
 
 <!-- Template JS -->
 <script src="{{ asset('js/main.js') }}"></script>
-<script src="{{ asset('vendor/froiden-helper/helper.js') }}"></script>
+<script src="{{ asset('vendor/vertscend-helper/helper.js') }}"></script>
 
 <script>
     const MODAL_LG = '#myModal';

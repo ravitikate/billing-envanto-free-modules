@@ -124,7 +124,7 @@ trait ClientDashboard
     {
         $chartDataClients = [];
 
-        if (module_enabled('Payments') && class_exists(Payment::class)) {
+        if (class_exists(Payment::class)) {
             $payments = Payment::with('project', 'project.client', 'invoice', 'invoice.client')
                 ->join('currencies', 'currencies.id', '=', 'payments.currency_id')
                 ->leftJoin('invoices', 'invoices.id', '=', 'payments.invoice_id')

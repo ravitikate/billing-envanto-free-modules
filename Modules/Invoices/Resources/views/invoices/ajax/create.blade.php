@@ -834,32 +834,11 @@ $addProductPermission = user()->permission('add_product');
                 search="true" fieldRequired="true">
                     <option value="">--</option>
                     <option value="Offline"  id="offline_method" >{{ __('modules.offlinePayment.offlinePayment') }}</option>
-                    @if ($paymentGateway->paypal_status == 'active')
-                        <option value="paypal">{{ __('app.paypal') }}</option>
-                    @endif
                     @if ($paymentGateway->stripe_status == 'active')
                         <option value="stripe">{{ __('app.stripe') }}</option>
                     @endif
                     @if ($paymentGateway->razorpay_status == 'active')
                         <option value="razorpay">{{ __('app.razorpay') }}</option>
-                    @endif
-                    @if ($paymentGateway->paystack_status == 'active')
-                        <option value="paystack">{{ __('app.paystack') }}</option>
-                    @endif
-                    @if ($paymentGateway->mollie_status == 'active')
-                        <option value="mollie">{{ __('app.mollie') }}</option>
-                    @endif
-                    @if ($paymentGateway->payfast_status == 'active')
-                        <option value="payfast">{{ __('app.payfast') }}</option>
-                    @endif
-                    @if ($paymentGateway->authorize_status == 'active')
-                        <option value="authorize">{{ __('app.authorize') }}</option>
-                    @endif
-                    @if ($paymentGateway->square_status == 'active')
-                        <option value="square">{{ __('app.square') }}</option>
-                    @endif
-                    @if ($paymentGateway->flutterwave_status == 'active')
-                        <option value="flutterwave">{{ __('app.flutterwave') }}</option>
                     @endif
                 </x-forms.select>
             </div>

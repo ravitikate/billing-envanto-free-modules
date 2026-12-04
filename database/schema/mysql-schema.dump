@@ -4634,7 +4634,7 @@ INSERT INTO `migrations` VALUES (219,'2019_06_07_080053_add_discount_column_esti
 INSERT INTO `migrations` VALUES (220,'2019_07_01_192543_change_size_price_in_double',1);
 INSERT INTO `migrations` VALUES (221,'2019_07_02_072314_add_description_column_products_table',1);
 INSERT INTO `migrations` VALUES (222,'2019_07_15_110127_add_project_id_column_in_expenses_table',1);
-INSERT INTO `migrations` VALUES (223,'2019_08_13_073129_update_settings_add_envato_key',1);
+INSERT INTO `migrations` VALUES (223,'2019_08_13_073129_update_settings_for_vertscend',1);
 INSERT INTO `migrations` VALUES (224,'2019_08_13_073129_update_settings_add_support_key',1);
 INSERT INTO `migrations` VALUES (225,'2019_08_16_080219_change_price_size_proposal',1);
 INSERT INTO `migrations` VALUES (226,'2019_08_17_072443_add_datepicker_format_column_in_settings',1);
@@ -5038,4 +5038,4 @@ INSERT INTO `migrations` VALUES (623,'2022_08_03_103344_add_auto_clock_in_column
 INSERT INTO `migrations` VALUES (624,'2022_08_04_075744_add_approved_columns_on_leaves',1);
 INSERT INTO `migrations` VALUES (625,'2022_08_04_122512_add_columns_in_leave_types',1);
 INSERT INTO `migrations` VALUES (626,'2022_08_04_184937_add_half_day_type_in_leaves_table',1);
-INSERT INTO `migrations` VALUES (627,'2018_01_01_000000_create_worksuite_new_table',1);
+INSERT INTO `migrations` VALUES (627,'2018_01_01_000000_create_vertscend_new_table',1);

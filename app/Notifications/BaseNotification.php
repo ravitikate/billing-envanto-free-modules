@@ -63,7 +63,7 @@ class BaseNotification extends Notification implements ShouldQueue
         Config::set('app.logo', $globalSetting->masked_logo_url);
         Config::set('app.name', $companyName);
 
-        // If the application is Worksuite, return the mail message with SMTP settings
+        // Vertscend uses the configured SMTP identity for notification messages.
         if (isVertscend()) {
             return $build->from($companyEmail, $companyName);
         }

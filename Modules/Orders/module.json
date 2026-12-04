@@ -7,7 +7,6 @@
     "requires": [
         "Clients",
         "Invoices",
-        "Payments",
         "Products",
         "RolesPermissions"
     ],

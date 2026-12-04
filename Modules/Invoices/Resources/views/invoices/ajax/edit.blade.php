@@ -553,32 +553,11 @@
                 search="true" fieldRequired="true">
                     <option value="">--</option>
                     <option value="Offline"  id="offline_method" @if($invoice->gateway == 'Offline') selected @endif>{{ __('modules.offlinePayment.offlinePayment') }}</option>
-                    @if ($paymentGateway->paypal_status == 'active')
-                        <option value="paypal" @if($invoice->gateway == 'paypal') selected @endif>{{ __('app.paypal') }}</option>
-                    @endif
                     @if ($paymentGateway->stripe_status == 'active')
                         <option value="stripe" @if($invoice->gateway == 'stripe') selected @endif>{{ __('app.stripe') }}</option>
                     @endif
                     @if ($paymentGateway->razorpay_status == 'active')
                         <option value="razorpay" @if($invoice->gateway == 'razorpay') selected @endif>{{ __('app.razorpay') }}</option>
-                    @endif
-                    @if ($paymentGateway->paystack_status == 'active')
-                        <option value="paystack" @if($invoice->gateway == 'paystack') selected @endif>{{ __('app.paystack') }}</option>
-                    @endif
-                    @if ($paymentGateway->mollie_status == 'active')
-                        <option value="mollie" @if($invoice->gateway == 'mollie') selected @endif>{{ __('app.mollie') }}</option>
-                    @endif
-                    @if ($paymentGateway->payfast_status == 'active')
-                        <option value="payfast" @if($invoice->gateway == 'payfast') selected @endif>{{ __('app.payfast') }}</option>
-                    @endif
-                    @if ($paymentGateway->authorize_status == 'active')
-                        <option value="authorize" @if($invoice->gateway == 'authorize') selected @endif>{{ __('app.authorize') }}</option>
-                    @endif
-                    @if ($paymentGateway->square_status == 'active')
-                        <option value="square" @if($invoice->gateway == 'square') selected @endif>{{ __('app.square') }}</option>
-                    @endif
-                    @if ($paymentGateway->flutterwave_status == 'active')
-                        <option value="flutterwave" @if($invoice->gateway == 'flutterwave') selected @endif>{{ __('app.flutterwave') }}</option>
                     @endif
                 </x-forms.select>
             </div>

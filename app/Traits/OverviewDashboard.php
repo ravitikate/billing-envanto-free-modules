@@ -152,7 +152,7 @@ trait OverviewDashboard
     {
         $payments = collect();
 
-        if (module_enabled('Payments') && class_exists(Payment::class)) {
+        if (class_exists(Payment::class)) {
             $payments = Payment::join('currencies', 'currencies.id', '=', 'payments.currency_id')->where('status', 'complete');
 
             $payments = $payments->whereBetween('payments.paid_on', [Carbon::parse($startDate)->startOfDay(), Carbon::parse($endDate)->endOfDay()]);

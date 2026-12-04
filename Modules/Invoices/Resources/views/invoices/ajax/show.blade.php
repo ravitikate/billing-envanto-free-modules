@@ -752,56 +752,6 @@
                                 </a>
                             </li>
                         @endif
-                        @if ($credentials->paystack_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);"
-                                   data-invoice-id="{{ $invoice->id }}" id="paystackModal">
-                                    <img style="height: 15px;"
-                                         src="https://s3-eu-west-1.amazonaws.com/pstk-integration-logos/paystack.jpg">
-                                    @lang('modules.invoices.payPaystack')</a>
-                            </li>
-                        @endif
-                        @if ($credentials->flutterwave_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);"
-                                   data-invoice-id="{{ $invoice->id }}" id="flutterwaveModal">
-                                    <img style="height: 15px;" src="{{ asset('img/flutterwave.png') }}">
-                                    @lang('modules.invoices.payFlutterwave')</a>
-                            </li>
-                        @endif
-                        @if ($credentials->payfast_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);" id="payfastModal">
-                                    <img style="height: 15px;" src="{{ asset('img/payfast-logo.png') }}">
-                                    @lang('modules.invoices.payPayfast')</a>
-                            </li>
-                        @endif
-
-                        @if ($credentials->square_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);" id="squareModal">
-                                    <img style="height: 15px;" src="{{ asset('img/square.svg') }}">
-                                    @lang('modules.invoices.paySquare')</a>
-                            </li>
-                        @endif
-
-                        @if ($credentials->authorize_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);"
-                                   data-invoice-id="{{ $invoice->id }}" id="authorizeModal">
-                                    <img style="height: 15px;" src="{{ asset('img/authorize.png') }}">
-                                    @lang('modules.invoices.payAuthorize')</a>
-                            </li>
-                        @endif
-
-                        @if ($credentials->mollie_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="javascript:void(0);"
-                                   data-invoice-id="{{ $invoice->id }}" id="mollieModal">
-                                    <img style="height: 20px;" src="{{ asset('img/mollie.png') }}">
-                                    @lang('modules.invoices.payMollie')</a>
-                            </li>
-                        @endif
                         @if ($credentials->razorpay_status == 'active')
                             <li>
                                 <a class="dropdown-item f-14 text-dark" href="javascript:;"
@@ -811,14 +761,6 @@
                                 </a>
                             </li>
                         @endif
-                        @if ($credentials->paypal_status == 'active')
-                            <li>
-                                <a class="dropdown-item f-14 text-dark" href="{{ route('paypal', [$invoice->id]) }}">
-                                    <i class="fab fa-paypal f-w-500 mr-2 f-11"></i> @lang('modules.invoices.payPaypal')
-                                </a>
-                            </li>
-                        @endif
-
                         @if ($methods->count() > 0)
                             <li>
                                 <a class="dropdown-item f-14 text-dark" href="javascript:;" id="offlinePaymentModal"
@@ -941,80 +883,6 @@
 
         $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
         $.ajaxModal(MODAL_LG, url);
-    });
-
-    $('body').on('click', '#paystackModal', function () {
-        let id = $(this).data('invoice-id');
-        let queryString = "?id=" + id + "&type=invoice";
-        let url = "{{ route('front.paystack_modal') }}" + queryString;
-
-        $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
-        $.ajaxModal(MODAL_LG, url);
-    })
-
-    $('body').on('click', '#flutterwaveModal', function () {
-        let id = $(this).data('invoice-id');
-        let queryString = "?id=" + id + "&type=invoice";
-        let url = "{{ route('front.flutterwave_modal') }}" + queryString;
-
-        $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
-        $.ajaxModal(MODAL_LG, url);
-    })
-
-    $('body').on('click', '#authorizeModal', function () {
-        let id = $(this).data('invoice-id');
-        let queryString = "?id=" + id + "&type=invoice";
-        let url = "{{ route('front.authorize_modal') }}" + queryString;
-
-        $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
-        $.ajaxModal(MODAL_LG, url);
-    })
-
-    $('body').on('click', '#mollieModal', function () {
-        let id = $(this).data('invoice-id');
-        let queryString = "?id=" + id + "&type=invoice";
-        let url = "{{ route('front.mollie_modal') }}" + queryString;
-
-        $(MODAL_LG + ' ' + MODAL_HEADING).html('...');
-        $.ajaxModal(MODAL_LG, url);
-    })
-
-    $('body').on('click', '#payfastModal', function () {
-        // Block model UI until payment happens
-        $.easyBlockUI();
-
-        $.easyAjax({
-            url: "{{ route('payfast_public') }}",
-            type: "POST",
-            blockUI: true,
-            data: {
-                id: '{{ $invoice->id }}',
-                type: 'invoice',
-                _token: '{{ csrf_token() }}'
-            },
-            success: function (response) {
-                if (response.status == 'success') {
-                    $('body').append(response.form);
-                    $('#payfast-pay-form').submit();
-                }
-            }
-        });
-    });
-
-    $('body').on('click', '#squareModal', function () {
-        // Block model UI until payment happens
-        $.easyBlockUI();
-
-        $.easyAjax({
-            url: "{{ route('square_public') }}",
-            type: "POST",
-            blockUI: true,
-            data: {
-                id: '{{ $invoice->id }}',
-                type: 'invoice',
-                _token: '{{ csrf_token() }}'
-            }
-        });
     });
 
     $('body').on('click', '#offlinePaymentModal', function () {

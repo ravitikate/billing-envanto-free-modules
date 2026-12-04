@@ -754,7 +754,7 @@ class ProjectController extends AccountBaseController
 
             $this->amountBudgetChart = $this->amountBudgetChartData($this->project);
             $this->taskBoardStatus = TaskboardColumn::all();
-            $this->earnings = module_enabled('Payments') && class_exists(Payment::class)
+            $this->earnings = class_exists(Payment::class)
                 ? Payment::where('status', 'complete')
                     ->where('project_id', $id)
                     ->sum('amount')
@@ -1186,7 +1186,7 @@ public function budgetHeadChart()
     public function amountBudgetChartData($project)
     {
         $amountBudget = $project->project_budget ?: 0;
-        $earnings = module_enabled('Payments') && class_exists(Payment::class)
+        $earnings = class_exists(Payment::class)
             ? Payment::where('status', 'complete')
                 ->where('project_id', $project->id)
                 ->sum('amount')
