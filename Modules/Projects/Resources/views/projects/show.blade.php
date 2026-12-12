@@ -7,7 +7,6 @@
 @php
 $viewProjectMemberPermission = user()->permission('view_project_members');
 $viewProjectMilestonePermission = ($project->project_admin == user()->id) ? 'all' : user()->permission('view_project_milestones');
-$viewTasksPermission = ($project->project_admin == user()->id) ? 'all' : user()->permission('view_project_tasks');
 $viewGanttPermission = ($project->project_admin == user()->id) ? 'all' : user()->permission('view_project_gantt_chart');
 $viewInvoicePermission = user()->permission('view_project_invoices');
 $viewDiscussionPermission = user()->permission('view_project_discussions');
@@ -61,11 +60,10 @@ $projectArchived = $project->trashed();
                         </li>
                     @endif
 
-                    @if (in_array('tasks', user_modules()) && ($viewTasksPermission == 'all' || ($viewTasksPermission == 'added' && user()->id == $project->added_by) || ($viewTasksPermission == 'owned' && user()->id == $project->client_id)))
-                        <li>
-                            <x-tab :href="route('projects.show', $project->id).'?tab=sub-project'" :text="__('app.subProjects')" class="tasks"
-                            ajax="false" />
-                        </li>
+                    <li>
+                        <x-tab :href="route('projects.show', $project->id).'?tab=sub-project'" :text="__('app.subProjects')" class="tasks"
+                        ajax="false" />
+                    </li>
 
                         <!--@if (!$projectArchived)-->
                         <!--    <li>-->
@@ -78,7 +76,6 @@ $projectArchived = $project->trashed();
                         <!--        </li>-->
                         <!--    @endif-->
                         <!--@endif-->
-                    @endif
                     
                     
                     <li>

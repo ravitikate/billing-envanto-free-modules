@@ -81,6 +81,7 @@
     } else {
         runTimeClock = false;
     }
+        @if (\Illuminate\Support\Facades\Route::has('timelogs.timer_data'))
         document.addEventListener("visibilitychange", function() {
             if (document.visibilityState === "visible") {
                 var url = "{{ route('timelogs.timer_data') }}";
@@ -97,8 +98,9 @@
                 });
             }
         });
+        @endif
 
-@if(!is_null($selfActiveTimer))
+@if(!is_null($selfActiveTimer) && \Illuminate\Support\Facades\Route::has('timelogs.stopper_alert'))
     $('.stop-active-timer').click(function(){
         var url = "{{ route('timelogs.stopper_alert', ':id') }}?via=timelog";
         var id = "{{$selfActiveTimer->id}}";

@@ -630,19 +630,8 @@ class ProjectController extends AccountBaseController
             ->withCustomFields();
 
         $this->projectStatusColor = ProjectStatusSetting::where('status_name', $this->project->status)->first();
-        $memberIds = $this->project->members->pluck('user_id')->toArray();
-        $mentionIds = $this->project->mentionProject->pluck('user_id')->toArray();
 
-        abort_403(!(
-            $this->viewPermission == 'all'
-            || $this->project->public
-            || ($this->viewPermission == 'added' && user()->id == $this->project->added_by)
-            || ($this->viewPermission == 'owned' && user()->id == $this->project->client_id && in_array('client', user_roles()))
-            || ($this->viewPermission == 'owned' && in_array(user()->id, $memberIds) && in_array('employee', user_roles()))
-            || ($this->viewPermission == 'both' && (user()->id == $this->project->client_id || user()->id == $this->project->added_by))
-            || ($this->viewPermission == 'both' && (in_array(user()->id, $memberIds) || user()->id == $this->project->added_by) && in_array('employee', user_roles()))
-           || (($this->viewPermission == 'none') && (!is_null(($this->project->mentionProject))) && in_array(user()->id, $mentionIds))
-        ));
+        abort_403(!$this->project->canBeViewedByCurrentUser());
 
 
         $this->pageTitle = $this->project->project_name;
@@ -674,8 +663,9 @@ class ProjectController extends AccountBaseController
         //     break;
         case 'sub-project':
             $this->taskBoardStatus = TaskboardColumn::all();
+            $projectAdmin = $this->project->project_admin == user()->id;
 
-            return (!$this->project->trashed()) ? $this->tasks($this->project->project_admin == user()->id) : $this->archivedTasks($this->project->project_admin == user()->id);
+            return (!$this->project->trashed()) ? $this->tasks($projectAdmin, true) : $this->archivedTasks($projectAdmin, true);
         // case 'gantt':
         //     $this->taskBoardStatus = TaskboardColumn::all();
         //     $this->view = 'projects.ajax.gantt';
@@ -1253,11 +1243,11 @@ public function budgetHeadChart()
         return Reply::success(__('messages.roleAssigned'));
     }
 
-    public function tasks($projectAdmin = false)
+    public function tasks($projectAdmin = false, $projectViewAllowed = false)
     {
-        $dataTable = new TasksDataTable(true);
+        $dataTable = new TasksDataTable(true, (int) $this->project->id);
 
-        if (!$projectAdmin) {
+        if (!$projectAdmin && !$projectViewAllowed) {
             $viewPermission = user()->permission('view_project_tasks');
             abort_403(!in_array($viewPermission, ['all', 'added', 'owned']));
 
@@ -1273,11 +1263,11 @@ public function budgetHeadChart()
 
     }
 
-    public function archivedTasks($projectAdmin = false)
+    public function archivedTasks($projectAdmin = false, $projectViewAllowed = false)
     {
-        $dataTable = new ArchiveTasksDataTable();
+        $dataTable = new ArchiveTasksDataTable((int) $this->project->id, true);
 
-        if (!$projectAdmin) {
+        if (!$projectAdmin && !$projectViewAllowed) {
             $viewPermission = user()->permission('view_project_tasks');
             abort_403(!in_array($viewPermission, ['all', 'added', 'owned']));
 

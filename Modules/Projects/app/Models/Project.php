@@ -180,6 +180,42 @@ class Project extends BaseModel
         return $this->hasMany(ProjectMember::class, 'project_id');
     }
 
+    public function canBeViewedByCurrentUser(): bool
+    {
+        $userId = user()->id;
+        $viewPermission = user()->permission('view_projects');
+
+        if ($viewPermission == 'all' || $this->public || ($viewPermission == 'added' && $userId == $this->added_by)) {
+            return true;
+        }
+
+        $roles = user_roles();
+
+        if ($viewPermission == 'owned') {
+            if ($userId == $this->client_id && in_array('client', $roles)) {
+                return true;
+            }
+
+            if (in_array('employee', $roles) && $this->members()->where('user_id', $userId)->exists()) {
+                return true;
+            }
+        }
+
+        if ($viewPermission == 'both') {
+            if ($userId == $this->client_id || $userId == $this->added_by) {
+                return true;
+            }
+
+            if (in_array('employee', $roles)
+                && ($userId == $this->added_by || $this->members()->where('user_id', $userId)->exists())) {
+                return true;
+            }
+        }
+
+        return $viewPermission == 'none'
+            && $this->mentionProject()->where('user_id', $userId)->exists();
+    }
+
     public function projectMembersWithoutScope(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'project_members')->using(ProjectMember::class)->withoutGlobalScope(ActiveScope::class);

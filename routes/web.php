@@ -223,7 +223,17 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
 
     // Estimates
 
+// Payments
+    Route::post('payments/apply-quick-action', [PaymentController::class, 'applyQuickAction'])->name('payments.apply_quick_action');
+    Route::get('payments/download/{id}', [PaymentController::class, 'download'])->name('payments.download');
+    Route::get('payments/account-list', [PaymentController::class, 'accountList'])->name('payments.account_list');
+    Route::get('payments/offline-payments', [PaymentController::class, 'offlineMethods'])->name('offline.methods');
+    Route::get('payments/add-bulk-payments', [PaymentController::class, 'addBulkPayments'])->name('payments.add_bulk_payments');
+    Route::post('payments/save-bulk-payments', [PaymentController::class, 'saveBulkPayments'])->name('payments.save_bulk_payments');
 
+    Route::resource('payments', PaymentController::class)->except(['edit', 'update']);
+
+    
     // Proposals
     Route::get('proposals/delete-image', [ProposalController::class, 'deleteProposalItemImage'])->name('proposals.delete_image');
     Route::get('proposals/download/{id}', [ProposalController::class, 'download'])->name('proposals.download');

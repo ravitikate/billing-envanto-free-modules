@@ -43,11 +43,121 @@ class TaskController extends AccountBaseController
         $this->pageTitle = 'app.subProject';
         $this->middleware(
             function ($request, $next) {
-                abort_403(!in_array('tasks', $this->user->modules));
+                $hasTasksModule = in_array('tasks', $this->user->modules);
+                $routeName = $request->route()?->getName();
+                $canEditProjectTask = in_array($routeName, ['tasks.edit', 'tasks.update'], true)
+                    && $this->canViewProjectTask($request->route('task'));
+                $canCreateSubProjectTask = in_array($routeName, ['tasks.create', 'tasks.store'], true)
+                    && $this->canAccessParentProject(
+                        $routeName === 'tasks.create'
+                            ? $request->input('task_project_id')
+                            : $request->input('project_id')
+                    );
+                $canLoadProjectClientDetails = $routeName === 'tasks.clientDetail'
+                    && $this->canAccessParentProject($request->input('id'));
+                $canViewProjectTaskDetails = $routeName === 'tasks.show'
+                    && $this->canViewProjectTask($request->route('task'));
+                $canCheckProjectTask = $routeName === 'tasks.check_task'
+                    && $this->canViewProjectTask($request->route('taskID'));
+                $canChangeProjectTaskStatus = $routeName === 'tasks.change_status'
+                    && $this->canViewProjectTask($request->input('taskId'));
+                $canDeleteProjectTask = $routeName === 'tasks.destroy'
+                    && $this->canViewProjectTask($request->route('task'));
+                $canBulkDeleteProjectTasks = $routeName === 'tasks.apply_quick_action'
+                    && $request->input('action_type') === 'delete'
+                    && $this->canViewProjectTasks($request->input('row_ids'));
+
+                abort_403(!$hasTasksModule && !$canEditProjectTask && !$canCreateSubProjectTask
+                    && !$canLoadProjectClientDetails
+                    && !$canViewProjectTaskDetails
+                    && !$canCheckProjectTask && !$canChangeProjectTaskStatus && !$canDeleteProjectTask
+                    && !$canBulkDeleteProjectTasks);
 
                 return $next($request);
             }
         );
+    }
+
+    private function canViewProjectTask($taskId): bool
+    {
+        if (!$taskId) {
+            return false;
+        }
+
+        $task = Task::withTrashed()
+            ->with(['project' => fn ($query) => $query->withTrashed(), 'users'])
+            ->find($taskId);
+
+        return $task && $this->canViewProjectTaskRecord($task);
+    }
+
+    private function canAccessParentProject($projectId): bool
+    {
+        if (!$projectId) {
+            return false;
+        }
+
+        $project = Project::find($projectId);
+
+        return $project
+            && ($project->project_admin == user()->id || $project->canBeViewedByCurrentUser());
+    }
+
+    private function canViewProjectTasks($taskIds): bool
+    {
+        $taskIds = array_values(array_unique(array_filter(array_map('trim', explode(',', (string) $taskIds)))));
+
+        if (!$taskIds) {
+            return false;
+        }
+
+        $tasks = Task::withTrashed()
+            ->with(['project' => fn ($query) => $query->withTrashed(), 'users'])
+            ->whereIn('id', $taskIds)
+            ->get();
+
+        return $tasks->count() === count($taskIds)
+            && $tasks->every(fn ($task) => $this->canViewProjectTaskRecord($task));
+    }
+
+    private function canViewProjectTaskRecord(Task $task): bool
+    {
+        if (!$task->project || !$task->project->canBeViewedByCurrentUser()) {
+            return false;
+        }
+
+        return in_array('admin', user_roles())
+            || !$task->is_private
+            || $task->added_by == user()->id
+            || $task->users->contains('id', user()->id);
+    }
+
+    private function hasTaskEditPermission(Task $task, array $taskUsers): bool
+    {
+        $permission = user()->permission('edit_tasks');
+
+        return $permission == 'all'
+            || ($permission == 'owned' && in_array(user()->id, $taskUsers))
+            || ($permission == 'added' && $task->added_by == user()->id)
+            || ($task->project && $task->project->project_admin == user()->id)
+            || ($permission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
+            || ($permission == 'owned' && in_array('client', user_roles()) && $task->project && $task->project->client_id == user()->id)
+            || ($permission == 'both' && ((in_array('client', user_roles()) && $task->project && $task->project->client_id == user()->id)
+                || $task->added_by == user()->id));
+    }
+
+    private function hasTaskDeletePermission(Task $task, array $taskUsers): bool
+    {
+        $permission = user()->permission('delete_tasks');
+
+        return $permission == 'all'
+            || ($permission == 'owned' && in_array(user()->id, $taskUsers))
+            || ($task->project && $task->project->project_admin == user()->id)
+            || ($permission == 'added' && $task->added_by == user()->id)
+            || ($permission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
+            || ($permission == 'owned' && in_array('client', user_roles()) && $task->project && $task->project->client_id == user()->id)
+            || ($permission == 'both' && ((in_array('client', user_roles()) && $task->project && $task->project->client_id == user()->id)
+            || $task->added_by == user()->id));
     }
 
     public function index(TasksDataTable $dataTable)
@@ -105,7 +215,10 @@ class TaskController extends AccountBaseController
 
     protected function deleteRecords($request)
     {
-        abort_403(user()->permission('delete_tasks') != 'all');
+        abort_403(
+            user()->permission('delete_tasks') != 'all'
+            && !$this->canViewProjectTasks($request->row_ids)
+        );
 
         Task::whereIn('id', explode(',', $request->row_ids))->delete();
     }
@@ -137,12 +250,17 @@ class TaskController extends AccountBaseController
         $taskId = $request->taskId;
         $status = $request->status;
 
-        $task = Task::withTrashed()->with('project', 'users')->findOrFail($taskId);
+        $task = Task::withTrashed()
+            ->with(['project' => fn ($query) => $query->withTrashed(), 'users'])
+            ->findOrFail($taskId);
 
         $taskUsers = $task->users->pluck('id')->toArray();
 
         $this->editPermission = user()->permission('edit_tasks');
         $this->changeStatusPermission = user()->permission('change_status');
+        $canChangeWithinProject = $this->canViewProjectTaskRecord($task)
+            && $task->project
+            && !$task->project->trashed();
         abort_403(
             !(
                 $this->changeStatusPermission == 'all'
@@ -150,6 +268,7 @@ class TaskController extends AccountBaseController
                 || ($this->changeStatusPermission == 'owned' && in_array(user()->id, $taskUsers))
                 || ($this->changeStatusPermission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
                 || ($task->project && $task->project->project_admin == user()->id)
+                || $canChangeWithinProject
             )
         );
 
@@ -190,26 +309,24 @@ class TaskController extends AccountBaseController
 
     public function destroy(Request $request, $id)
     {
-        $task = Task::with('project')->findOrFail($id);
-
-        $this->deletePermission = user()->permission('delete_tasks');
-
+        $task = Task::with('users')
+            ->with(['project' => fn ($query) => $query->withTrashed()])
+            ->findOrFail($id);
         $taskUsers = $task->users->pluck('id')->toArray();
+        $hasDeletePermission = $this->hasTaskDeletePermission($task, $taskUsers);
+        $canDeleteWithinProject = $this->canViewProjectTaskRecord($task);
 
-        abort_403(
-            !($this->deletePermission == 'all'
-                || ($this->deletePermission == 'owned' && in_array(user()->id, $taskUsers))
-                || ($task->project && ($task->project->project_admin == user()->id))
-                || ($this->deletePermission == 'added' && $task->added_by == user()->id)
-                || ($this->deletePermission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
-                || ($this->deletePermission == 'owned' && (in_array('client', user_roles()) && $task->project && ($task->project->client_id == user()->id)))
-                || ($this->deletePermission == 'both' && (in_array('client', user_roles()) && ($task->project && ($task->project->client_id == user()->id)) || $task->added_by == user()->id))
-            )
-        );
+        abort_403(!($hasDeletePermission || $canDeleteWithinProject));
 
         // If it is recurring and allowed by user to delete all its recurring tasks
         if ($request->has('recurring') && $request->recurring == 'yes') {
-            Task::where('recurring_task_id', $id)->delete();
+            $recurringTasks = Task::where('recurring_task_id', $id);
+
+            if (!$hasDeletePermission) {
+                $recurringTasks->where('project_id', $task->project_id);
+            }
+
+            $recurringTasks->delete();
         }
 
         // Delete current task
@@ -232,9 +349,10 @@ class TaskController extends AccountBaseController
         $this->projectShortCode = '';
         $this->project = request('task_project_id') ? Project::with('projectMembers')->findOrFail(request('task_project_id')) : null;
 
-        if (is_null($this->project) || ($this->project->project_admin != user()->id)) {
-            abort_403(!in_array($this->addPermission, ['all', 'added']));
-        }
+        abort_403(
+            !in_array($this->addPermission, ['all', 'added'])
+            && !$this->canAccessParentProject(request('task_project_id'))
+        );
 
         $this->task = (request()['duplicate_task']) ? Task::with('users', 'label', 'project')->findOrFail(request()['duplicate_task'])->withCustomFields() : null;
         $this->selectedLabel = TaskLabel::where('task_id', request()['duplicate_task'])->get()->pluck('label_id')->toArray();
@@ -341,10 +459,11 @@ class TaskController extends AccountBaseController
     {
         $project = request('project_id') ? Project::findOrFail(request('project_id')) : null;
 
-        if (is_null($project) || ($project->project_admin != user()->id)) {
-            $this->addPermission = user()->permission('add_tasks');
-            abort_403(!in_array($this->addPermission, ['all', 'added']));
-        }
+        $this->addPermission = user()->permission('add_tasks');
+        abort_403(
+            !in_array($this->addPermission, ['all', 'added'])
+            && !$this->canAccessParentProject($project?->id)
+        );
 
         DB::beginTransaction();
         $ganttTaskArray = [];
@@ -552,16 +671,11 @@ class TaskController extends AccountBaseController
         $editTaskPermission = user()->permission('edit_tasks');
         $this->task = Task::with('users', 'label', 'project')->findOrFail($id)->withCustomFields();
         $this->taskUsers = $taskUsers = $this->task->users->pluck('id')->toArray();
-        abort_403(
-            !($editTaskPermission == 'all'
-                || ($editTaskPermission == 'owned' && in_array(user()->id, $taskUsers))
-                || ($editTaskPermission == 'added' && $this->task->added_by == user()->id)
-                || ($this->task->project && ($this->task->project->project_admin == user()->id))
-                || ($editTaskPermission == 'both' && (in_array(user()->id, $taskUsers) || $this->task->added_by == user()->id))
-                || ($editTaskPermission == 'owned' && (in_array('client', user_roles()) && $this->task->project && ($this->task->project->client_id == user()->id)))
-                || ($editTaskPermission == 'both' && (in_array('client', user_roles()) && ($this->task->project && ($this->task->project->client_id == user()->id)) || $this->task->added_by == user()->id))
-            )
-        );
+        $hasEditPermission = $this->hasTaskEditPermission($this->task, $taskUsers);
+        $canViewProject = $this->canViewProjectTaskRecord($this->task);
+        abort_403(!($hasEditPermission || $canViewProject));
+        $this->projectViewEdit = !$hasEditPermission && $canViewProject
+            && !$this->task->project->trashed();
 
         $getCustomFieldGroupsWithFields = $this->task->getCustomFieldGroupsWithFields();
 
@@ -666,19 +780,13 @@ class TaskController extends AccountBaseController
     public function update(UpdateTask $request, $id)
     {
         $task = Task::with('users', 'label', 'project')->findOrFail($id)->withCustomFields();
-        $editTaskPermission = user()->permission('edit_tasks');
         $taskUsers = $task->users->pluck('id')->toArray();
+        $hasEditPermission = $this->hasTaskEditPermission($task, $taskUsers);
+        $canEditWithinProject = $task->project
+            && $this->canViewProjectTaskRecord($task)
+            && (string) $request->input('project_id') === (string) $task->project_id;
 
-        abort_403(
-            !($editTaskPermission == 'all'
-                || ($editTaskPermission == 'owned' && in_array(user()->id, $taskUsers))
-                || ($editTaskPermission == 'added' && $task->added_by == user()->id)
-                || ($task->project && ($task->project->project_admin == user()->id))
-                || ($editTaskPermission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
-                || ($editTaskPermission == 'owned' && (in_array('client', user_roles()) && $task->project && ($task->project->client_id == user()->id)))
-                || ($editTaskPermission == 'both' && (in_array('client', user_roles()) && ($task->project && ($task->project->client_id == user()->id)) || $task->added_by == user()->id))
-            )
-        );
+        abort_403(!($hasEditPermission || $canEditWithinProject));
 
         $dueDate = ($request->has('without_duedate')) ? null : companyToYmd($request->due_date);
         $task->heading = $request->heading;
@@ -782,6 +890,7 @@ class TaskController extends AccountBaseController
     public function show($id)
     {
 
+        $canViewThroughProject = $this->canViewProjectTask($id);
         $viewTaskFilePermission = user()->permission('view_task_files');
         $viewSubTaskPermission = user()->permission('view_sub_tasks');
         $this->viewTaskCommentPermission = user()->permission('view_task_comments');
@@ -789,17 +898,18 @@ class TaskController extends AccountBaseController
         $this->viewUnassignedTasksPermission = user()->permission('view_unassigned_tasks');
 
         $this->task = Task::withTrashed()->with(
-            ['boardColumn', 'project', 'users', 'label', 'approvedTimeLogs', 'mentionTask',
+            ['boardColumn', 'users', 'label', 'approvedTimeLogs', 'mentionTask',
+                'project' => fn ($query) => $query->withTrashed(),
                 'approvedTimeLogs.user', 'approvedTimeLogs.activeBreak', 'comments',
                 'comments.commentEmoji', 'comments.like', 'comments.dislike', 'comments.likeUsers',
                 'comments.dislikeUsers', 'comments.user', 'subtasks.files', 'userActiveTimer',
-                'files' => function ($q) use ($viewTaskFilePermission) {
-                    if ($viewTaskFilePermission == 'added') {
+                'files' => function ($q) use ($viewTaskFilePermission, $canViewThroughProject) {
+                    if ($viewTaskFilePermission == 'added' && !$canViewThroughProject) {
                         $q->where('added_by', user()->id);
                     }
                 },
-                'subtasks' => function ($q) use ($viewSubTaskPermission) {
-                    if ($viewSubTaskPermission == 'added') {
+                'subtasks' => function ($q) use ($viewSubTaskPermission, $canViewThroughProject) {
+                    if ($viewSubTaskPermission == 'added' && !$canViewThroughProject) {
                         $q->where('added_by', user()->id);
                     }
                 }]
@@ -832,11 +942,14 @@ class TaskController extends AccountBaseController
         $viewTaskPermission = user()->permission('view_tasks');
         $mentionUser = $this->task->mentionTask->pluck('user_id')->toArray();
 
-        $overrideViewPermission = false;
-
-        if (request()->has('tab') && request('tab') === 'project') {
-            $overrideViewPermission = true;
-        }
+        $projectTaskAccess = $this->canViewProjectTaskRecord($this->task);
+        $this->projectTaskAccess = $projectTaskAccess;
+        $overrideViewPermission = $projectTaskAccess;
+        $this->projectViewAccess = $projectTaskAccess
+            && !$this->task->project->trashed();
+        $this->projectViewEdit = $this->projectViewAccess
+            && !$this->task->project->trashed()
+            && !$this->hasTaskEditPermission($this->task, $taskUsers);
 
         abort_403(
             !(
@@ -931,12 +1044,12 @@ class TaskController extends AccountBaseController
             $this->tab = 'tasks.ajax.sub_tasks';
             break;
         case 'comments':
-            abort_403($this->viewTaskCommentPermission == 'none');
+            abort_403($this->viewTaskCommentPermission == 'none' && !$projectTaskAccess);
 
             $this->tab = 'tasks.ajax.comments';
             break;
         case 'notes':
-            abort_403($this->viewTaskNotePermission == 'none');
+            abort_403($this->viewTaskNotePermission == 'none' && !$projectTaskAccess);
             $this->tab = 'tasks.ajax.notes';
             break;
         case 'history':
@@ -954,19 +1067,19 @@ class TaskController extends AccountBaseController
                 $this->tab = 'tasks.ajax.sub_tasks';
             }
             elseif ($this->taskSettings->comments == 'yes' && in_array('client', user_roles())) {
-                abort_403($this->viewTaskCommentPermission == 'none');
+                abort_403($this->viewTaskCommentPermission == 'none' && !$projectTaskAccess);
                 $this->tab = 'tasks.ajax.comments';
             }
             elseif ($this->taskSettings->time_logs == 'yes' && in_array('client', user_roles())) {
-                abort_403($this->viewTaskNotePermission == 'none');
+                abort_403($this->viewTaskNotePermission == 'none' && !$projectTaskAccess);
                 $this->tab = 'tasks.ajax.timelogs';
             }
             elseif ($this->taskSettings->notes == 'yes' && in_array('client', user_roles())) {
-                abort_403($this->viewTaskNotePermission == 'none');
+                abort_403($this->viewTaskNotePermission == 'none' && !$projectTaskAccess);
                 $this->tab = 'tasks.ajax.notes';
             }
             elseif ($this->taskSettings->history == 'yes' && in_array('client', user_roles())) {
-                abort_403($this->viewTaskNotePermission == 'none');
+                abort_403($this->viewTaskNotePermission == 'none' && !$projectTaskAccess);
                 $this->tab = 'tasks.ajax.history';
             }
             elseif (!in_array('client', user_roles())) {

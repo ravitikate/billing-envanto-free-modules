@@ -20,6 +20,7 @@
                             || ($changeStatusPermission == 'added' && $task->added_by == user()->id)
                             || ($changeStatusPermission == 'owned' && in_array(user()->id, $taskUsers))
                             || ($changeStatusPermission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
+                            || $projectViewAccess
                             || ($task->project && $task->project->project_admin == user()->id)
                             )
                                 @if ($task->boardColumn->slug != 'completed')
@@ -88,11 +89,11 @@
                                         $trashBtn = (!is_null($task->project) && is_null($task->project->deleted_at)) ? true : (is_null($task->project) ? true : false) ;
                                     @endphp
 
-                                    @if ($trashBtn && $editTaskPermission == 'all'
+                                    @if ($projectViewEdit || ($trashBtn && $editTaskPermission == 'all'
                                     || ($editTaskPermission == 'added' && $task->added_by == user()->id)
                                     || ($editTaskPermission == 'owned' && in_array(user()->id, $taskUsers))
                                     || ($editTaskPermission == 'both' && (in_array(user()->id, $taskUsers) || $task->added_by == user()->id))
-                                    || ($task->project && $task->project->project_admin == user()->id))
+                                    || ($task->project && $task->project->project_admin == user()->id)))
                                         <a class="dropdown-item openRightModal"
                                            href="{{ route('tasks.edit', $task->id) }}">@lang('app.edit')
                                             @lang('app.task')</a>
@@ -305,7 +306,7 @@
                             @endif
 
                             @if (($taskSettings->comments == 'yes' && in_array('client', user_roles())) || in_array('admin', user_roles()) || in_array('employee', user_roles()))
-                                @if ($viewTaskCommentPermission != 'none')
+                                @if ($viewTaskCommentPermission != 'none' || $projectTaskAccess)
                                     <x-tab-item class="ajax-tab" :active="(request('view') === 'comments')"
                                                 :link="route('tasks.show', $task->id).'?view=comments'">
                                         @lang('modules.tasks.comment')</x-tab-item>
@@ -323,7 +324,7 @@
                             @endif
 
                             @if (($taskSettings->notes == 'yes' && in_array('client', user_roles())) || in_array('admin', user_roles()) || in_array('employee', user_roles()))
-                                @if ($viewTaskNotePermission != 'none')
+                                @if ($viewTaskNotePermission != 'none' || $projectTaskAccess)
                                     <x-tab-item class="ajax-tab" :active="(request('view') === 'notes')"
                                                 :link="route('tasks.show', $task->id).'?view=notes'">@lang('app.notes')</x-tab-item>
                                 @endif

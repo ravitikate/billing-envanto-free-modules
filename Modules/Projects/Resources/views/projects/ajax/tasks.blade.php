@@ -1,5 +1,7 @@
 @php
 $addTaskPermission = ($project->project_admin == user()->id) ? 'all' : user()->permission('add_tasks');
+$canCreateSubProject = !$project->trashed()
+    && ($project->project_admin == user()->id || $project->canBeViewedByCurrentUser());
 $viewUnassignedTasksPermission = ($project->project_admin == user()->id) ? 'all' : user()->permission('view_unassigned_tasks');
 $projectArchived = $project->trashed();
 @endphp
@@ -13,7 +15,7 @@ $projectArchived = $project->trashed();
         @endif
 
         <div class="d-flex" id="table-actions">
-            @if (($addTaskPermission == 'all' || $addTaskPermission == 'added' || $project->project_admin == user()->id) && !$projectArchived)
+            @if (($addTaskPermission == 'all' || $addTaskPermission == 'added' || $canCreateSubProject) && !$projectArchived)
                 <x-forms.link-primary :link="route('tasks.create').'?task_project_id='.$project->id"
                     class="mr-3 openRightModal" icon="plus" data-redirect-url="{{ url()->full() }}">
                     @lang('app.addSubProject')
@@ -321,6 +323,7 @@ $projectArchived = $project->trashed();
         })
     };
 
+    @if (\Illuminate\Support\Facades\Route::has('timelogs.start_timer'))
     $('#allTasks-table').on('click', '.start-timer', function() {
         var url = "{{ route('timelogs.start_timer') }}";
         var user_id = "{{ user()->id }}";
@@ -355,7 +358,9 @@ $projectArchived = $project->trashed();
             }
         })
     });
+    @endif
 
+    @if (\Illuminate\Support\Facades\Route::has('timelogs.stop_timer'))
     $('#allTasks-table').on('click', '.stop-timer', function() {
         var id = $(this).data('time-id');
         var url = "{{ route('timelogs.stop_timer', ':id') }}";
@@ -384,7 +389,9 @@ $projectArchived = $project->trashed();
             }
         })
     });
+    @endif
 
+    @if (\Illuminate\Support\Facades\Route::has('timelogs.resume_timer'))
     $('#allTasks-table').on('click', '.resume-timer', function() {
         var id = $(this).data('time-id');
         var url = "{{ route('timelogs.resume_timer', ':id') }}";
@@ -414,7 +421,9 @@ $projectArchived = $project->trashed();
             }
         })
     });
+    @endif
 
+    @if (\Illuminate\Support\Facades\Route::has('timelogs.pause_timer'))
     $('#allTasks-table').on('click', '.pause-timer', function() {
         var id = $(this).data('time-id');
         var url = "{{ route('timelogs.pause_timer', ':id') }}";
@@ -446,4 +455,5 @@ $projectArchived = $project->trashed();
             }
         })
     });
+    @endif
 </script>

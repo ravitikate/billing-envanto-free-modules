@@ -154,7 +154,7 @@
 
 <body id="body" class="{{ user()->dark_theme ? 'dark-theme' : '' }} {{ user()->rtl ? 'rtl' : '' }} sidebar-toggled" >
     <div id="loding_report" style="display: none">
-        <img src="{{ url('storage/loader.gif') }}" alt="" width="55">
+        <div class="spinner-border text-light" role="status" aria-hidden="true"></div>
 
         <br>
         <h3 class="text-white">Loading....</h3>

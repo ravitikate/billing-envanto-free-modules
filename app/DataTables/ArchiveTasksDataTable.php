@@ -19,8 +19,10 @@ class ArchiveTasksDataTable extends BaseDataTable
     private $viewTaskPermission;
     private $changeStatusPermission;
     private $viewUnassignedTasksPermission;
+    private bool $projectView;
+    private ?int $projectId;
 
-    public function __construct()
+    public function __construct(?int $projectId = null, bool $projectView = false)
     {
         parent::__construct();
 
@@ -29,6 +31,8 @@ class ArchiveTasksDataTable extends BaseDataTable
         $this->viewTaskPermission = user()->permission('view_tasks');
         $this->changeStatusPermission = user()->permission('change_status');
         $this->viewUnassignedTasksPermission = user()->permission('view_unassigned_tasks');
+        $this->projectView = $projectView;
+        $this->projectId = $projectId;
     }
 
     /**
@@ -56,7 +60,8 @@ class ArchiveTasksDataTable extends BaseDataTable
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink-' . $row->id . '" tabindex="0">';
 
-                $action .= '<a href="' . route('tasks.show', [$row->id]) . '" class="dropdown-item openRightModal"><i class="fa fa-eye mr-2"></i>' . __('app.view') . '</a>';
+                $projectTab = $this->projectView ? '?tab=project' : '';
+                $action .= '<a href="' . route('tasks.show', [$row->id]) . $projectTab . '" class="dropdown-item openRightModal"><i class="fa fa-eye mr-2"></i>' . __('app.view') . '</a>';
 
                 if ($this->editTaskPermission == 'all'
                     || ($this->editTaskPermission == 'owned' && in_array(user()->id, $taskUsers))
@@ -72,7 +77,8 @@ class ArchiveTasksDataTable extends BaseDataTable
                     }
                 }
 
-                if ($this->deleteTaskPermission == 'all'
+                if (($this->projectView && (int) $row->project_id === $this->projectId)
+                    || $this->deleteTaskPermission == 'all'
                     || ($this->deleteTaskPermission == 'owned' && in_array(user()->id, $taskUsers))
                     || ($this->deleteTaskPermission == 'added' && $row->added_by == user()->id)
                     || ($row->project_admin == user()->id)
@@ -216,6 +222,7 @@ class ArchiveTasksDataTable extends BaseDataTable
                     || ($this->changeStatusPermission == 'added' && $row->added_by == user()->id)
                     || ($this->changeStatusPermission == 'owned' && in_array(user()->id, $taskUsers))
                     || ($this->changeStatusPermission == 'both' && (in_array(user()->id, $taskUsers) || $row->added_by == user()->id))
+                    || ($this->projectView && request()->trashedData != 'true' && (int) $row->project_id === $this->projectId)
                     || ($row->project_admin == user()->id)
                 ) {
                     $status = '<select class="form-control select-picker change-status" data-task-id="' . $row->id . '">';
@@ -273,7 +280,7 @@ class ArchiveTasksDataTable extends BaseDataTable
             $endDate = companyToDateString($request->endDate);
         }
 
-        $projectId = $request->projectId;
+        $projectId = $this->projectId ?? $request->projectId;
         $taskBoardColumn = TaskboardColumn::completeColumn();
 
         $model = $model->leftJoin('projects', 'projects.id', '=', 'tasks.project_id')
@@ -382,7 +389,7 @@ class ArchiveTasksDataTable extends BaseDataTable
             $model->where('task_users.user_id', '=', $request->assignedTo);
         }
 
-        if (($request->has('project_admin') && $request->project_admin != 1) || !$request->has('project_admin')) {
+        if (!$this->projectView && (($request->has('project_admin') && $request->project_admin != 1) || !$request->has('project_admin'))) {
             if ($this->viewTaskPermission == 'owned') {
                 $model->where(function ($q) use ($request) {
                     $q->where('task_users.user_id', '=', user()->id);

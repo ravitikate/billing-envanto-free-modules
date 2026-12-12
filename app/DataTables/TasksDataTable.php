@@ -24,8 +24,9 @@ class TasksDataTable extends BaseDataTable
     private $viewUnassignedTasksPermission;
     private $hasTimelogModule;
     private $projectView;
+    private ?int $projectId;
 
-    public function __construct($projectView = false)
+    public function __construct($projectView = false, ?int $projectId = null)
     {
         parent::__construct();
 
@@ -37,6 +38,7 @@ class TasksDataTable extends BaseDataTable
         $this->hasTimelogModule = (in_array('timelogs', user_modules()));
         $this->viewProjectTaskPermission = user()->permission('view_project_tasks');
         $this->projectView = $projectView;
+        $this->projectId = $projectId;
         $this->tabUrl = ($this->projectView == true) ? '?tab=project' : '';
     }
 
@@ -66,18 +68,21 @@ class TasksDataTable extends BaseDataTable
 
                 $action .= '<a href="' . route('tasks.show', [$row->id]) . $this->tabUrl .'" class="dropdown-item openRightModal"><i class="fa fa-eye mr-2"></i>' . __('app.view') . '</a>';
 
-                if ($row->canEditTicket()) {
+                if ($row->canEditTicket() || ($this->projectView && (int) $row->project_id === $this->projectId)) {
                     $action .= '<a class="dropdown-item openRightModal" href="' . route('tasks.edit', [$row->id]) . '">
                                 <i class="fa fa-edit mr-2"></i>
                                 ' . trans('app.edit') . '
                             </a>';
+                }
+
+                if ($row->canEditTicket()) {
                     $action .= '<a class="dropdown-item openRightModal" href="' . route('tasks.create') . '?duplicate_task=' . $row->id . '">
                                 <i class="fa fa-clone"></i>
                                 ' . trans('app.duplicate') . '
                             </a>';
                 }
 
-                if ($row->canDeleteTicket()) {
+                if ($row->canDeleteTicket() || ($this->projectView && (int) $row->project_id === $this->projectId)) {
                     $action .= '<a class="dropdown-item delete-table-row" href="javascript:;" data-user-id="' . $row->id . '">
                                 <i class="fa fa-trash mr-2"></i>
                                 ' . trans('app.delete') . '
@@ -253,6 +258,7 @@ $datatables->addColumn('total_cost', function ($row) {
                 || ($this->changeStatusPermission == 'added' && $row->added_by == user()->id)
                 || ($this->changeStatusPermission == 'owned' && in_array(user()->id, $taskUsers))
                 || ($this->changeStatusPermission == 'both' && (in_array(user()->id, $taskUsers) || $row->added_by == user()->id))
+                || ($this->projectView && (int) $row->project_id === $this->projectId)
                 || ($row->project_admin == user()->id)
             ) {
                 $status = '<select class="form-control select-picker change-status" data-size="3" data-task-id="' . $row->id . '">';
@@ -310,7 +316,7 @@ $datatables->addColumn('total_cost', function ($row) {
             $endDate = companyToDateString($request->endDate);
         }
 
-        $projectId = $request->projectId;
+        $projectId = $this->projectId ?? $request->projectId;
         $taskBoardColumn = TaskboardColumn::completeColumn();
 
         $model = $model->leftJoin('projects', 'projects.id', '=', 'tasks.project_id')

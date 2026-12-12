@@ -54,6 +54,9 @@ $viewTaskCategoryPermission = user()->permission('view_task_category');
                         <x-forms.label class="my-3" fieldId="project-id" :fieldLabel="__('app.project')">
                         </x-forms.label>
                         <x-forms.input-group>
+                            @if ($projectViewEdit)
+                                <input type="hidden" name="project_id" value="{{ $task->project_id }}">
+                            @else
                             <select class="form-control select-picker" name="project_id" id="project-id"
                                     data-toggle="tooltip"
                                     title="@lang('modules.tasks.notFinishedProjects')"
@@ -68,6 +71,7 @@ $viewTaskCategoryPermission = user()->permission('view_task_category');
                                 @endforeach
                                 @endif
                             </select>
+                            @endif
                         </x-forms.input-group>
                     </div>
 
