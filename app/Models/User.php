@@ -944,6 +944,10 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     
        public function permission($permission)
         {
+            if ($this->hasRole('admin')) {
+                return 'all';
+            }
+
             $permissions = $this->allPermissions(); // uses single cached collection
         
             return $permissions->get($permission, false);

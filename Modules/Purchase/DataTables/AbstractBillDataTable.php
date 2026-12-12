@@ -221,7 +221,7 @@ class AbstractBillDataTable extends BaseDataTable
                         ->count();
                 }
 
-                if ($row->status === 'abstract' && $userHasPriority) {
+                if (user()->hasRole('admin') || ($row->status === 'abstract' && $userHasPriority)) {
                     return '<button class="btn btn-info btnRelative" onclick="openChatPopup(' . $row->id . ', \'' . $row->bill_number . '\')"><i class="fa fa-comments" title="Chating"></i><span class="chat-count">' . $chatcount . '</span></button>';
                 } elseif ($vendorDetails) {
                     return '<button class="btn btn-info btnRelative" onclick="openChatPopup(' . $row->id . ', \'' . $row->bill_number . '\')"><i class="fa fa-comments" title="Chating"></i> <span class="chat-count">' . $chatcount . '</span></button>';

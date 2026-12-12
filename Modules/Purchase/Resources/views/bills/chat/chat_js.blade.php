@@ -4,8 +4,7 @@
     function openChatPopup(id, bill_no) {
         $('#bill_ids').val(id);
         $('#bill_number').text(bill_no);
-        let groupChatModal = new bootstrap.Modal(document.getElementById('groupChatModal'));
-        groupChatModal.show();
+        $('#groupChatModal').modal('show');
 
         // Start polling messages
         if (chatInterval) clearInterval(chatInterval);

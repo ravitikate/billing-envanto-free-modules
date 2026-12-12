@@ -45,7 +45,7 @@
                                  :text="__('app.menu.currencySettings')"/>
         @endif
 
-        @if (user()->permission('manage_payment_setting') == 'all')
+        @if (user()->permission('manage_payment_setting') == 'all' && \Illuminate\Support\Facades\Route::has('payment-gateway-settings.index'))
             <x-setting-menu-item :active="$activeMenu" menu="payment_gateway_settings"
                                  :href="route('payment-gateway-settings.index')"
                                  :text="__('app.menu.paymentGatewayCredential')"/>

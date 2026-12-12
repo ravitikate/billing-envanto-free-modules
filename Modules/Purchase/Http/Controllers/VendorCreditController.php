@@ -2756,62 +2756,81 @@ class VendorCreditController extends AccountBaseController
 
     public function update_debit_details_by_accountant(Request $request)
     {
-
-        // print_r($request->all());exit;
-
-        $userId = session('user')->id;
-         $release_hold_amt_pay = DB::table('release_hold_amt')
-            ->where('release_bill_id', $request->bill_id)
-            ->where('po_id', $purchase_orders->id)
-            ->where('status', 2)
-            ->sum('hold_amt');
-        $release_hold_amt_pay = $release_hold_amt_pay ?? 0;
-        // print_r($release_hold_amt_pay);exit;
-
-        $totalInstaAmount = DB::table('instant_debit')
-            ->where('bill_id', $request->bill_id)
-            ->sum('instantdebitamount');
-        $totalInstaAmount = $totalInstaAmount ?? 0;
-        $totalRetention   = DB::table('purchase_bill_items')
-            ->where('purchase_bills_id', $request->bill_id)
-            ->sum('retention_cost');
-        $totalRetention = $totalRetention ?? 0;
-
-       $netpayableamt    = $bill->total - ($request->holdbillamt_input + $request->advancerecovery_input + $request->steel_input + $request->cement_input + $request->electricity_input + $request->otherdebit_input + $request->safetydebit_input + $request->qualitydebit_input + $request->housekeeping_input + $request->poorperformance_input + $totalInstaAmount + $totalRetention) + $release_hold_amt_pay;
-        // Update purchase_bills
-        DB::table('purchase_bills')->where('id', $request->bill_id)->update([
-            'debit_user_id'    => $userId,
-            'HoldBillAmt'      => $request->holdbillamt_input,
-            'AdvanceRecovery'  => $request->advancerecovery_input,
-            'Steel'            => $request->steel_input,
-            'Cement'           => $request->cement_input,
-            'Electricity'      => $request->electricity_input,
-            'OtherDebits'      => $request->otherdebit_input,
-            'SafetyDebit'      => $request->safetydebit_input,
-            'QualityDebit'     => $request->qualitydebit_input,
-            'Housekeeping'     => $request->housekeeping_input,
-            'PoorPerformance'  => $request->poorperformance_input,
-            'netpayableamount' => $netpayableamt,
+        $validated = $request->validate([
+            'bill_id' => ['required', 'integer', 'exists:purchase_bills,id'],
+            'holdbillamt_input' => ['nullable', 'numeric', 'min:0'],
+            'advancerecovery_input' => ['nullable', 'numeric', 'min:0'],
+            'steel_input' => ['nullable', 'numeric', 'min:0'],
+            'cement_input' => ['nullable', 'numeric', 'min:0'],
+            'electricity_input' => ['nullable', 'numeric', 'min:0'],
+            'otherdebit_input' => ['nullable', 'numeric', 'min:0'],
+            'safetydebit_input' => ['nullable', 'numeric', 'min:0'],
+            'qualitydebit_input' => ['nullable', 'numeric', 'min:0'],
+            'housekeeping_input' => ['nullable', 'numeric', 'min:0'],
+            'poorperformance_input' => ['nullable', 'numeric', 'min:0'],
         ]);
 
-        // Insert into debit_details history
-        DB::table('debit_details')->insert([
-            'bill_id'           => $request->bill_id,
-            'debit_user_id'     => $userId,
-            'hold_bill'         => $request->holdbillamt_input,
-            'advance_recovery'  => $request->advancerecovery_input,
-            'steel'             => $request->steel_input,
-            'cement'            => $request->cement_input,
-            'electricity'       => $request->electricity_input,
-            'other_debit'       => $request->otherdebit_input,
-            'safety'            => $request->safetydebit_input,
-            'quality'           => $request->qualitydebit_input,
-            'housekeeping'      => $request->housekeeping_input,
-            'poor_performance'  => $request->poorperformance_input,
-            'stage_description' => "Accountant Update",
-            'bill_description'  => "Accountant Update",
-            'updated_at'        => now(),
-        ]);
+        $bill = PurchaseBill::findOrFail($validated['bill_id']);
+        $purchaseOrder = PurchaseOrder::findOrFail($bill->purchase_order_id);
+        $userId = Auth::id();
+
+        $amounts = [
+            'HoldBillAmt' => (float) ($validated['holdbillamt_input'] ?? 0),
+            'AdvanceRecovery' => (float) ($validated['advancerecovery_input'] ?? 0),
+            'Steel' => (float) ($validated['steel_input'] ?? 0),
+            'Cement' => (float) ($validated['cement_input'] ?? 0),
+            'Electricity' => (float) ($validated['electricity_input'] ?? 0),
+            'OtherDebits' => (float) ($validated['otherdebit_input'] ?? 0),
+            'SafetyDebit' => (float) ($validated['safetydebit_input'] ?? 0),
+            'QualityDebit' => (float) ($validated['qualitydebit_input'] ?? 0),
+            'Housekeeping' => (float) ($validated['housekeeping_input'] ?? 0),
+            'PoorPerformance' => (float) ($validated['poorperformance_input'] ?? 0),
+        ];
+
+        DB::transaction(function () use ($bill, $purchaseOrder, $userId, $amounts) {
+            $releaseHoldAmount = DB::table('release_hold_amt')
+                ->where('release_bill_id', $bill->id)
+                ->where('po_id', $purchaseOrder->id)
+                ->where('status', 2)
+                ->sum('hold_amt');
+
+            $totalInstantDebit = DB::table('instant_debit')
+                ->where('bill_id', $bill->id)
+                ->sum('instantdebitamount');
+
+            $totalRetention = DB::table('purchase_bill_items')
+                ->where('purchase_bills_id', $bill->id)
+                ->sum('retention_cost');
+
+            $netPayableAmount = $bill->total - array_sum($amounts) - $totalInstantDebit - $totalRetention + $releaseHoldAmount;
+
+            DB::table('purchase_bills')->where('id', $bill->id)->update(array_merge([
+                'debit_user_id' => $userId,
+                'netpayableamount' => $netPayableAmount,
+                'instant_debit_amount' => $totalInstantDebit,
+                'release_hold_amt_pay' => $releaseHoldAmount,
+                'retention_cost_amt' => $totalRetention,
+            ], $amounts));
+
+            DB::table('debit_details')->insert([
+                'bill_id' => $bill->id,
+                'debit_user_id' => $userId,
+                'hold_bill' => $amounts['HoldBillAmt'],
+                'advance_recovery' => $amounts['AdvanceRecovery'],
+                'steel' => $amounts['Steel'],
+                'cement' => $amounts['Cement'],
+                'electricity' => $amounts['Electricity'],
+                'other_debit' => $amounts['OtherDebits'],
+                'safety' => $amounts['SafetyDebit'],
+                'quality' => $amounts['QualityDebit'],
+                'housekeeping' => $amounts['Housekeeping'],
+                'poor_performance' => $amounts['PoorPerformance'],
+                'stage_description' => 'Accountant Update',
+                'bill_description' => 'Accountant Update',
+                'updated_at' => now(),
+            ]);
+        });
+
         return redirect()->route('vendor-payments.create', ['bill' => $request->bill_id])->with('success', 'Update successfully.');
 
     }

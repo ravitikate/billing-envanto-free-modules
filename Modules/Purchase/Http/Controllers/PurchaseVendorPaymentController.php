@@ -7,14 +7,13 @@ use App\Helper\Reply;
 use App\Models\Invoice;
 use App\Models\BankAccount;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\Purchase\Entities\PurchaseBill;
 use Illuminate\Contracts\Support\Renderable;
 use Modules\Purchase\Entities\PurchaseOrder;
 use Modules\Purchase\Entities\PurchaseVendor;
 use Modules\Purchase\Entities\PurchaseSetting;
 use App\Http\Controllers\AccountBaseController;
-use App\Models\Expense;
-use App\Models\ExpensesCategory;
 use Modules\Purchase\Entities\PurchasePaymentBill;
 use Modules\Purchase\Entities\PurchaseVendorCredit;
 use Modules\Purchase\Entities\PurchaseVendorPayment;
@@ -91,93 +90,87 @@ class PurchaseVendorPaymentController extends AccountBaseController
      */
     public function store(StoreRequest $request)
     {
-        // $redirectUrl = urldecode($request->redirect_url);
-          $redirectUrl = route('bills.index');
+        return DB::transaction(function () use ($request) {
+            $redirectUrl = route('bills.index');
+            $paymentDate = $request->payment_date === null
+                ? null
+                : Carbon::createFromFormat($this->company->date_format, $request->payment_date)->format('Y-m-d');
 
-        //   print_r($request->all()); exit;
-        if ($redirectUrl == '') {
-            $redirectUrl = route('vendor-payments.index');
-        }
+            $payment = new PurchaseVendorPayment();
+            $payment->purchase_vendor_id = $request->vendor_id;
+            $payment->payment_date = $paymentDate;
+            $payment->bank_account_id = $request->bank_account_id;
+            $payment->received_payment = round($request->payment_made, 2);
+            $payment->excess_payment = round($request->excess, 2);
+            $payment->internal_note = $request->internal_note;
+            $payment->notify_vendor = $request->notify_vendor ?? 0;
+            $payment->save();
 
-        $payment = new PurchaseVendorPayment();
-        $payment->purchase_vendor_id = $request->vendor_id;
-        $payment->payment_date = $request->payment_date == null ? $request->payment_date : Carbon::createFromFormat($this->company->date_format, $request->payment_date)->format('Y-m-d');
-        $payment->bank_account_id = $request->bank_account_id;
-        $payment->received_payment = round($request->payment_made, 2);
-        $payment->excess_payment = round($request->excess, 2);
-        $payment->internal_note = $request->internal_note;
-        $payment->notify_vendor = $request->notify_vendor ?? 0;
-        $payment->save();
-        $amounts = array_combine($request->bill_id, $request->amount_paid_per);
+            $amounts = array_combine($request->bill_id, $request->amount_paid_per);
+            $vendor = PurchaseVendor::where('id', $request->vendor_id)->first();
+            $billNumber = PurchaseBill::where('purchase_vendor_id', $request->vendor_id);
 
-        $this->vendors = PurchaseVendor::where('id',$request->vendor_id)->first();
-        $billNumber =PurchaseBill::where('purchase_vendor_id',$request->vendor_id);
-        $countBill = count($request->bill_id);
-        if ($countBill > 1) {
-            $billNumber = $billNumber->pluck('purchase_bill_number')->toArray();
-        }
-        else{
-            $billNumber = $billNumber->whereIn('id',$request->bill_id)->pluck('purchase_bill_number')->toArray();
-        }
-        $prefix =PurchaseSetting::first();
-        $prefixBill = array_map(fn($item) => $prefix->bill_prefix .'#'. $item, $billNumber);
-        $prefixBill = implode(",", $prefixBill);
-        $expenses =new Expense();
-        $expenses->item_name = __('purchase::app.purchaseOrder.paymentToVendor');
-        $expenses->purchase_date = $request->payment_date == null ? $request->payment_date : Carbon::createFromFormat($this->company->date_format, $request->payment_date)->format('Y-m-d');
-        $expenses->price = round($request->payment_made, 2);
-        $expenses->user_id = user()->id;
-        $expenses->company_id = company()->id;
-        $expenses->description = $prefixBill. '  ' . '  ,'. 'Excess Payment'. ' = ' .round($request->excess, 2);
-        $expenses->currency_id = $this->vendors->currency_id;
-        $expenses->purchase_from = $this->vendors->primary_name;
-        $expenses->save();
-
-       foreach ($amounts as $key => $amt) {
-            $bill = PurchaseBill::with('order', 'order.items')->where('id', $key)->first();
-
-            $totalPaid = PurchasePaymentBill::where('purchase_bill_id', $bill->id)->sum('total_paid');
-            //  $totalPaid = $amt;
-            $item = new PurchasePaymentBill();
-            $item->purchase_bill_id = $key;
-            $item->total_paid = $amt;
-            $item->purchase_vendor_id = $request->vendor_id;
-            $item->purchase_vendor_payment_id = $payment->id;
-            $item->save();
-
-            if ((float)($totalPaid + $amt) >= (float)$bill->netpayableamount) {
-                $bill->status = 'paid';
-            }
-            elseif ($totalPaid + $amt == 0) {
-                $bill->status = 'open';
-            }
-            else {
-                $bill->status = 'partially_paid';
+            if (count($request->bill_id) > 1) {
+                $billNumber = $billNumber->pluck('purchase_bill_number')->toArray();
+            } else {
+                $billNumber = $billNumber->whereIn('id', $request->bill_id)->pluck('purchase_bill_number')->toArray();
             }
 
-            $bill->save();
-        }
+            $prefix = PurchaseSetting::first();
+            $prefixBill = array_map(fn($item) => $prefix->bill_prefix . '#' . $item, $billNumber);
+            $prefixBill = implode(',', $prefixBill);
 
-        if ($payment->excess_payment > 0) {
-            $vendorCredit = new PurchaseVendorCredit();
+            DB::table('expenses')->insert([
+                'item_name' => __('purchase::app.purchaseOrder.paymentToVendor'),
+                'purchase_date' => $paymentDate,
+                'price' => round($request->payment_made, 2),
+                'user_id' => user()->id,
+                'company_id' => company()->id,
+                'description' => $prefixBill . '  ,Excess Payment = ' . round($request->excess, 2),
+                'currency_id' => $vendor->currency_id,
+                'purchase_from' => $vendor->primary_name,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
 
-            if (!is_null($vendorCredit->latest()->first())) {
-                $CreditNoteNo = $vendorCredit->latest()->first()->credit_note_no + 1;
+            foreach ($amounts as $key => $amount) {
+                $bill = PurchaseBill::with('order', 'order.items')->where('id', $key)->first();
+                $totalPaid = PurchasePaymentBill::where('purchase_bill_id', $bill->id)->sum('total_paid');
+
+                $item = new PurchasePaymentBill();
+                $item->purchase_bill_id = $key;
+                $item->total_paid = $amount;
+                $item->purchase_vendor_id = $request->vendor_id;
+                $item->purchase_vendor_payment_id = $payment->id;
+                $item->save();
+
+                if ((float) ($totalPaid + $amount) >= (float) $bill->netpayableamount) {
+                    $bill->status = 'paid';
+                } elseif ($totalPaid + $amount == 0) {
+                    $bill->status = 'open';
+                } else {
+                    $bill->status = 'partially_paid';
+                }
+
+                $bill->save();
             }
-            else {
-                $CreditNoteNo = 1;
+
+            if ($payment->excess_payment > 0) {
+                $latestCredit = PurchaseVendorCredit::latest()->first();
+                $creditNoteNumber = $latestCredit ? $latestCredit->credit_note_no + 1 : 1;
+
+                $vendorCredit = new PurchaseVendorCredit();
+                $vendorCredit->payment_id = $payment->id;
+                $vendorCredit->vendor_id = $payment->purchase_vendor_id;
+                $vendorCredit->credit_note_no = $creditNoteNumber;
+                $vendorCredit->credit_date = $payment->payment_date;
+                $vendorCredit->total = $payment->excess_payment;
+                $vendorCredit->currency_id = $payment->vendor->currency_id;
+                $vendorCredit->save();
             }
 
-            $vendorCredit->payment_id = $payment->id;
-            $vendorCredit->vendor_id = $payment->purchase_vendor_id;
-            $vendorCredit->credit_note_no = $CreditNoteNo;
-            $vendorCredit->credit_date = $payment->payment_date;
-            $vendorCredit->total = $payment->excess_payment;
-            $vendorCredit->currency_id = $payment->vendor->currency_id;
-            $vendorCredit->save();
-        }
-
-        return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => $redirectUrl]);
+            return Reply::successWithData(__('messages.recordSaved'), ['redirectUrl' => $redirectUrl]);
+        });
     }
 
     /**

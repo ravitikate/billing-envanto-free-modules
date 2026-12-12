@@ -3,6 +3,10 @@
         const textarea = document.getElementById(textareaId);
         const feedback = document.getElementById(feedbackId);
 
+        if (!textarea || !feedback) {
+            return;
+        }
+
         textarea.addEventListener("input", () => {
             let value = textarea.value;
 
