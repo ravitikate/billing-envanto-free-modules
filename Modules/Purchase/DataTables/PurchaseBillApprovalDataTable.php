@@ -86,12 +86,14 @@ class PurchaseBillApprovalDataTable extends BaseDataTable
                         ->orderBy('id', 'desc')
                         ->first();
 
-                    $abcsecond = DB::table('approval_bill_details')
-                        ->where('bill_id', $row->id)
-                        ->where('user_id', $priorityUser->user_id)
-                        ->orderBy('id', 'desc')
-                        ->skip(1)
-                        ->first();
+                    $abcsecond = $priorityUser
+                        ? DB::table('approval_bill_details')
+                            ->where('bill_id', $row->id)
+                            ->where('user_id', $priorityUser->user_id)
+                            ->orderBy('id', 'desc')
+                            ->skip(1)
+                            ->first()
+                        : null;
 
                     if ($currentBillUser && $abcsecond && $currentBillUser->approval_status === 1 && $abcsecond->approval_status === 3) {
                         $action .= '<a class="dropdown-item openRightModal" href="' . route('bills.edit', [$row->id]) . '">
