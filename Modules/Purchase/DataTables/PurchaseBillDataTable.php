@@ -274,26 +274,18 @@ class PurchaseBillDataTable extends BaseDataTable
 
         // Status filters
 
-        if (($request->vendor_id)) {
-
-            if ($request->tab == 'history') {
-                $model->whereIn('purchase_bills.status', ['open', 'partially_paid', 'due', 'draft', 'open', 'paid', 'abstract', 'pending', 'partially_paid']);
-            }
-            if ($request->tab == 'bills') {
-                $model->where('purchase_bills.status', 'pending');
-            }
-
+        if ($request->tab == 'history') {
+            $model->whereIn('purchase_bills.status', ['open', 'partially_paid', 'due', 'draft', 'open', 'paid', 'abstract', 'pending', 'partially_paid']);
+        } elseif ($request->tab == 'bills') {
+            $model->where('purchase_bills.status', 'pending');
         } else {
-
-             $statusFilters = ['due', 'draft', 'open', 'paid', 'abstract', 'pending', 'partially_paid'];
-            if (! empty($request->status) && in_array($request->status, $statusFilters)) {
+            $statusFilters = ['due', 'draft', 'open', 'paid', 'abstract', 'pending', 'partially_paid'];
+            if ($request->status !== null && $request->status !== '' && in_array($request->status, $statusFilters, true)) {
                 $model->where('purchase_bills.status', $request->status);
             } else {
                 $model->whereIn('purchase_bills.status', ['open', 'partially_paid']);
             }
         }
-
-
 
         if (user()->hasRole('admin')) {
             // $model = $model->whereIn('purchase_bills.status', ['open', 'due']);
@@ -327,12 +319,12 @@ class PurchaseBillDataTable extends BaseDataTable
             $model->where('purchase_orders.billing_company_id', $request->billing_company_id);
         }
 
-        if ($request->vendor_id !== 'all' && ! is_null($request->vendor_id)) {
+        if ($request->vendor_id !== null && $request->vendor_id !== '' && $request->vendor_id !== 'all') {
             $model->where('purchase_bills.purchase_vendor_id', $request->vendor_id);
         }
 
         // Search filter
-        if (! empty($request->searchText)) {
+        if ($request->searchText !== null && $request->searchText !== '') {
             $model->where(function ($query) use ($request) {
                 $query->where('purchase_bills.purchase_bill_number', 'like', '%' . $request->searchText . '%')
                     ->orWhere('purchase_bills.bill_date', 'like', '%' . $request->searchText . '%')
