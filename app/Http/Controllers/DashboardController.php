@@ -631,10 +631,21 @@ public function getPendingBillsWithApprover()
             );
 
         if ($tatCondition === 'within') {
-            $query->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) >= CURDATE()');
-        }
-        if ($tatCondition === 'overshot') {
-            $query->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) < CURDATE()');
+            $query->join('priority_role as tat_pr', function ($join) {
+                $join->on('tat_pr.project_id', '=', 'po.project_id')
+                    ->on('tat_pr.priority_id', '=', 'ab.approval_status');
+            })->whereRaw("CASE
+                WHEN tat_pr.approval_unit = 'hours' THEN DATE_ADD(b.updated_at, INTERVAL tat_pr.approval_time HOUR)
+                WHEN tat_pr.approval_unit = 'days' THEN DATE_ADD(b.updated_at, INTERVAL tat_pr.approval_time DAY)
+            END >= NOW()");
+        } elseif ($tatCondition === 'overshot') {
+            $query->join('priority_role as tat_pr', function ($join) {
+                $join->on('tat_pr.project_id', '=', 'po.project_id')
+                    ->on('tat_pr.priority_id', '=', 'ab.approval_status');
+            })->whereRaw("CASE
+                WHEN tat_pr.approval_unit = 'hours' THEN DATE_ADD(b.updated_at, INTERVAL tat_pr.approval_time HOUR)
+                WHEN tat_pr.approval_unit = 'days' THEN DATE_ADD(b.updated_at, INTERVAL tat_pr.approval_time DAY)
+            END < NOW()");
         }
 
         $query->groupBy('b.id');
@@ -784,6 +795,10 @@ public function getPendingBillsWithApprover()
                 $join->on('pa.project_id', '=', 'po.project_id')
                     ->on('pa.priority_id', '=', 'ab.approval_status');
             })
+            ->leftJoin('priority_role as open_pr', function ($join) {
+                $join->on('open_pr.project_id', '=', 'po.project_id')
+                    ->on('open_pr.priority_id', '=', 'ab.approval_status');
+            })
             ->join('users as u', 'u.id', '=', 'pa.user_id')
             ->where('pm.user_id', $userId)
             ->where(function ($q) {
@@ -798,19 +813,24 @@ public function getPendingBillsWithApprover()
             t.heading as sub_project_name,
             CASE
                 WHEN pb.status = 'pending' THEN pa.project_approval_days
-                WHEN pb.status = 'open' THEN 15
             END as project_approval_days
+            ,
+            CASE
+                WHEN pb.status = 'pending' THEN DATE_ADD(pb.updated_at, INTERVAL pa.project_approval_days DAY)
+                WHEN pb.status = 'open' AND open_pr.approval_unit = 'hours' THEN DATE_ADD(pb.updated_at, INTERVAL open_pr.approval_time HOUR)
+                WHEN pb.status = 'open' AND open_pr.approval_unit = 'days' THEN DATE_ADD(pb.updated_at, INTERVAL open_pr.approval_time DAY)
+            END as tat_deadline
         ")
-            ->groupBy('pb.id', 'pb.updated_at', 'pa.project_approval_days');
+            ->groupBy('pb.id', 'pb.updated_at', 'pa.project_approval_days', 'open_pr.approval_time', 'open_pr.approval_unit');
 
         $query = DB::table(DB::raw("({$subQuery->toSql()}) as t"))
             ->mergeBindings($subQuery);
 
         // Apply SLA filter if passed
         if ($slaStatus === 'overshot') {
-            $query->whereRaw("DATE_ADD(t.updated_at, INTERVAL t.project_approval_days DAY) < CURDATE()");
+            $query->whereRaw('t.tat_deadline < NOW()');
         } elseif ($slaStatus === 'intat') {
-            $query->whereRaw("DATE_ADD(t.updated_at, INTERVAL t.project_approval_days DAY) >= CURDATE()");
+            $query->whereRaw('t.tat_deadline >= NOW()');
         }
 
         $bills = $query->get();

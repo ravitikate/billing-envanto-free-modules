@@ -40,12 +40,7 @@ class DatabaseBackupSettingController extends AccountBaseController
     public function getBackup()
     {
         $disk = Storage::disk('localBackup');
-        try {
-
-            $files = $disk->files('/backup');
-        } catch (\Exception $e) {
-            dd($e->getMessage());
-        }
+        $files = $disk->files('/backup');
         $backups = [];
 
         foreach ($files as $file) {

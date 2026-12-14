@@ -278,7 +278,6 @@ class PurchaseBillController extends AccountBaseController
      */
     public function store(StoreBill $request)
     {
-        dd($request->type);
         $bill                       = new PurchaseBill();
         $bill->purchase_bill_number = $request->bill_number;
         $bill->purchase_vendor_id   = $request->vendor_id;
@@ -315,8 +314,6 @@ class PurchaseBillController extends AccountBaseController
         $this->purchaseBillItem = PurchaseBillItem::with('bill')
             ->where('purchase_bills_id', $id)
             ->get();
-
-        //   dd(\DB::getQueryLog());
 
         $this->purchaseOrder = PurchaseOrder::with('items', 'items.taxes', 'items.purchaseItemImage')->findOrFail($this->purchaseBill->purchase_order_id);
 
@@ -471,7 +468,6 @@ class PurchaseBillController extends AccountBaseController
     {
         $data = $request->all();
 
-        // print_r($data);exit;
         $po = DB::table('purchase_orders')->where('id', $request->purchase_order)->first();
 
         if (! $po) {
@@ -917,7 +913,6 @@ class PurchaseBillController extends AccountBaseController
     //                 ->get();
 
     //             //   echo "<pre>";
-    //             //             print_r($results1);exit;
 
     //             if (! $results1->isEmpty()) {
     //                 foreach ($results1 as $result) {
@@ -957,7 +952,6 @@ class PurchaseBillController extends AccountBaseController
     //                     //         'amount'         => $request->input("amount.$key"),
     //                     //     ];
     //                     // // echo "<pre>";
-    //                     // //                 print_r($dynamicData);exit;
     //                     //     $subject  = $email_templates->subject;
     //                     //     $template = $email_templates->template;
     //                     //     foreach ($dynamicData as $key => $value) {
@@ -993,7 +987,6 @@ class PurchaseBillController extends AccountBaseController
 //     {
 //         $data = $request->all();
 
-//         // print_r($data);exit;
 //         // $bill_date = Carbon::createFromFormat('d-m-Y', $request->issue_date)->format('Y-m-d');
 //         $bill_date = Carbon::createFromFormat('D d M Y', $request->issue_date)->format('Y-m-d');
 
@@ -1190,7 +1183,6 @@ class PurchaseBillController extends AccountBaseController
 //                 'total'         => $request->total_amount,
 //             ];
 //             // echo "<pre>";
-//             // print_r($dynamicData);exit;
 //             $subject  = $email_templates->subject;
 //             $template = $email_templates->template;
 
@@ -1204,7 +1196,6 @@ class PurchaseBillController extends AccountBaseController
 //                 'subject' => $subject,
 //                 'message' => $template,
 //             ];
-//             // print_r($employeeDetail->email);exit;
 
 //             try {
 //                 if (! empty($employeeDetail->email)) {
@@ -1244,7 +1235,6 @@ class PurchaseBillController extends AccountBaseController
     {
         $data = $request->all();
 
-        // print_r($data);exit;
         // $bill_date = Carbon::createFromFormat('d-m-Y', $request->issue_date)->format('Y-m-d');
         $bill_date = Carbon::createFromFormat('D d M Y', $request->issue_date)->format('Y-m-d');
 
@@ -1461,8 +1451,6 @@ class PurchaseBillController extends AccountBaseController
                 'tax_total'     => $request->tax_total,
                 'total'         => $request->total_amount,
             ];
-            // echo "<pre>";
-            // print_r($dynamicData);exit;
             $subject  = $email_templates->subject;
             $template = $email_templates->template;
 
@@ -1476,8 +1464,6 @@ class PurchaseBillController extends AccountBaseController
                 'subject' => $subject,
                 'message' => $template,
             ];
-            // print_r($employeeDetail->email);exit;
-
             try {
                 if (! empty($employeeDetail->email)) {
                     // Notification::route('mail', $employeeDetail->email)
@@ -1667,7 +1653,6 @@ class PurchaseBillController extends AccountBaseController
     //         $this->approveby = isset($approvalBillDetails[2]) ? $approvalBillDetails[2]->name : '--';
 
     //     // echo("<pre>");
-    //     //     print_r($this->company->company_name);exit;
     //     if (request()->ajax()) {
     //         $html = view('purchase::bills.ajax.topSheet', $this->data)->render();
 
@@ -1736,7 +1721,6 @@ class PurchaseBillController extends AccountBaseController
 
     //     $previousAmount = $this->getPriviousBillAmount($po_id, $billId);
 
-    //     // print_r($previousAmount);  exit;
 
     //     // $totals = DB::table('purchase_bill_items as pi')
     //     //     ->join('purchase_bills as b', 'b.id', '=', 'pi.purchase_bills_id')
@@ -2363,7 +2347,6 @@ class PurchaseBillController extends AccountBaseController
     //         $this->approveby = isset($approvalBillDetails[2]) ? $approvalBillDetails[2]->name : '--';
 
     //     // echo "<pre>";
-    //     // print_r($this->company->company_name);exit;
     //     // Load the view and pass the data to the PDF
     //       $pdf->loadView('purchase::bills.pdf.topSheet', [
     //         'company_name' => $this->company->company_name,
@@ -2487,7 +2470,6 @@ class PurchaseBillController extends AccountBaseController
 
     //     $previousAmount = $this->getPriviousBillAmount($po_id, $billId);
 
-    //     // print_r($previousAmount);  exit;
 
     //     // $totals = DB::table('purchase_bill_items as pi')
     //     //     ->join('purchase_bills as b', 'b.id', '=', 'pi.purchase_bills_id')

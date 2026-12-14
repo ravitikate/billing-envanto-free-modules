@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BudgetHead extends Model
 {
@@ -17,9 +18,9 @@ class BudgetHead extends Model
         'total_cost'
     ];
 
-    public function subProject()
+    public function subProject(): BelongsTo
     {
-        return $this->belongsTo(SubProject::class, 'sub_project_id');
+        return $this->belongsTo(Task::class, 'sub_project_id');
     }
 
     public function project()

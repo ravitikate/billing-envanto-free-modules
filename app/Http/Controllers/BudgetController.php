@@ -171,11 +171,6 @@ class BudgetController extends AccountBaseController
 
     }
 
-    public function show($id)
-    {
-        print_r($id);
-    }
-
     public function edit($id)
     {
         $this->budget = Budget::with('items')->findOrFail($id);
@@ -566,9 +561,6 @@ class BudgetController extends AccountBaseController
         foreach ($poAmount as $key => $value) {
             $normalizedPoAmount->put(trim($key), $value);
         }
-        // echo '<pre>'; print_r($poAmount);exit;
-        // print_r($normalizedPoAmount);exit;
-
         $normalizedBillAmount = collect();
         foreach ($billAmount as $key => $value) {
             $normalizedBillAmount->put(trim($key), $value);
@@ -837,9 +829,6 @@ class BudgetController extends AccountBaseController
             ->groupBy(DB::raw('SUBSTRING_INDEX(pi.wbs, ".", 1)'))
             ->get()
             ->keyBy('wbs');
-//  echo '<pre>'; print_r($budgetDetails);
-//              echo '<pre>'; print_r($poAmount);
-//              echo '<pre>'; print_r($currentPo);  exit;
         // Merge data
 
         $normalizedPoAmount = collect();
@@ -868,7 +857,6 @@ class BudgetController extends AccountBaseController
             ];
         });
 
-//  echo '<pre>'; print_r($mergedBudget);  exit;
         // Totals
         $totals = [
             'total_budget_cost'    => $mergedBudget->sum('budget_cost'),
@@ -1134,9 +1122,6 @@ class BudgetController extends AccountBaseController
 
         $this->po_id     = $po_id;
         $this->po_number = $po_number;
-        // print_r($po_id);
-        // print_r($po_number);
-        // exit;
         // Compare the last part of pi.wbs with the provided $wbs value
         $this->poBreakups = DB::table('purchase_bill_items as pi')
             ->join('purchase_bills as po', 'po.id', '=', 'pi.purchase_bills_id')
@@ -1224,7 +1209,6 @@ class BudgetController extends AccountBaseController
     {
         $projectId = $request->input('project_id');
         $wbsSuffix = trim($request->input('wbs'));
-        //   print_r($wbsSuffix);exit;
         $projectName = DB::table('projects')
             ->where('id', $projectId)
             ->value('project_name');

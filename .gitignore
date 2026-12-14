@@ -34,4 +34,5 @@ resources/lang/*
 froiden-verify/
 resources/views/sections/custom_script.blade.php/
 demo_db_copy.sql
+planedge_budgets_25-08-26.sql
 database/maxmind/

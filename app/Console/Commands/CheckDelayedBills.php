@@ -43,13 +43,14 @@ class CheckDelayedBills extends Command
                         'ab.updated_at',
                         DB::raw("GREATEST(
                             0,
-                            DATEDIFF(
-                                NOW(),
+                            CEIL(TIMESTAMPDIFF(
+                                SECOND,
                                 CASE 
                                     WHEN pr.approval_unit = 'hours' THEN DATE_ADD(ab.updated_at, INTERVAL pr.approval_time HOUR)
                                     ELSE DATE_ADD(ab.updated_at, INTERVAL pr.approval_time DAY)
-                                END
-                            )
+                                END,
+                                NOW()
+                            ) / 86400)
                         ) AS delay_days"),
                         // APPROVE DATE = updated_at + approval_time
                         DB::raw("CASE 

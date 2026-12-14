@@ -3,6 +3,7 @@ namespace App\Services;
 
 use App\Models\Project;
 use Carbon\Carbon;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
 class LevelDashboardDataService
@@ -97,21 +98,13 @@ class LevelDashboardDataService
                 ->distinct()
                 ->count('b.id'),
 
-            'tat'              => DB::table('project_members as pm')
-                ->join('purchase_orders as po', 'po.project_id', '=', 'pm.project_id')
-                ->join('purchase_bills as b', 'b.purchase_order_id', '=', 'po.id')
-                ->where($userKey, $userValue)
-                ->where('b.status', 'open')
-                ->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) >= CURDATE()')
+            'tat'              => $this->openBillsByCurrentApprovalQuery($userKey, $userValue)
+                ->whereRaw($this->currentApprovalDeadlineSql() . ' >= NOW()')
                 ->distinct()
                 ->count('b.id'),
 
-            'overShotCount'    => DB::table('project_members as pm')
-                ->join('purchase_orders as po', 'po.project_id', '=', 'pm.project_id')
-                ->join('purchase_bills as b', 'b.purchase_order_id', '=', 'po.id')
-                ->where($userKey, $userValue)
-                ->where('b.status', 'open')
-                ->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) < CURDATE()')
+            'overShotCount'    => $this->openBillsByCurrentApprovalQuery($userKey, $userValue)
+                ->whereRaw($this->currentApprovalDeadlineSql() . ' < NOW()')
                 ->distinct()
                 ->count('b.id'),
 
@@ -338,10 +331,10 @@ class LevelDashboardDataService
             $query->whereDate('b.updated_at', '>=', \Carbon\Carbon::now()->subDays(7));
         }
         // Apply TAT filters if needed
-        if ($tatCondition === 'within') {
-            $query->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) >= CURDATE()');
-        } elseif ($tatCondition === 'overshot') {
-            $query->whereRaw('DATE_ADD(b.updated_at, INTERVAL 15 DAY) < CURDATE()');
+        if (in_array($tatCondition, ['within', 'overshot'], true)) {
+            $this->joinCurrentApprovalTat($query);
+            $comparison = $tatCondition === 'within' ? ' >= ' : ' < ';
+            $query->whereRaw($this->currentApprovalDeadlineSql() . $comparison . 'NOW()');
         }
         if ($tatCondition === 'delay') {
             $query->whereRaw('DATE_ADD(b.date_for_delay_count, INTERVAL po.billing_duration DAY) < CURDATE()');
@@ -354,6 +347,36 @@ class LevelDashboardDataService
         }
 
         return $bills;
+    }
+
+    private function openBillsByCurrentApprovalQuery(string $userKey, $userValue): Builder
+    {
+        $query = DB::table('project_members as pm')
+            ->join('purchase_orders as po', 'po.project_id', '=', 'pm.project_id')
+            ->join('purchase_bills as b', 'b.purchase_order_id', '=', 'po.id');
+
+        $this->joinCurrentApprovalTat($query);
+
+        return $query
+            ->where($userKey, $userValue)
+            ->where('b.status', 'open');
+    }
+
+    private function joinCurrentApprovalTat(Builder $query): void
+    {
+        $query->join('approval_bills_by as ab', 'ab.bill_id', '=', 'b.id')
+            ->join('priority_role as pr', function ($join) {
+                $join->on('pr.project_id', '=', 'po.project_id')
+                    ->on('pr.priority_id', '=', 'ab.approval_status');
+            });
+    }
+
+    private function currentApprovalDeadlineSql(): string
+    {
+        return "CASE
+            WHEN pr.approval_unit = 'hours' THEN DATE_ADD(b.updated_at, INTERVAL pr.approval_time HOUR)
+            WHEN pr.approval_unit = 'days' THEN DATE_ADD(b.updated_at, INTERVAL pr.approval_time DAY)
+        END";
     }
 
     // public function generateMonthlyBillStats(): array

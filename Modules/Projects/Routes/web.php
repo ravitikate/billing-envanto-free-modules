@@ -57,7 +57,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     
     Route::get('/budget/download-workorder-template', [BudgetController::class, 'downloadTemplateWorkorder'])->name('budget.download-workorder-template');
 
-    Route::resource('budget', BudgetController::class);
+    Route::resource('budget', BudgetController::class)->except(['show']);
 
 
     /* PROJECTS */
