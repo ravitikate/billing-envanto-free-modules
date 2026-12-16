@@ -123,6 +123,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'account'], function () {
     Route::get('work-order/create-work', [PurchaseOrderController::class, 'create_work'])->name('work_order.create-work');
      Route::post('purchase-order/storeEdit', [PurchaseOrderController::class, 'storeEdit'])->name('purchase-order.storeEdit');
 
+     Route::get('purchase-order/{id}/edit', [PurchaseOrderController::class, 'edit'])->name('purchase-order.edit_po');
 
     Route::resource('purchase-order', PurchaseOrderController::class);
 

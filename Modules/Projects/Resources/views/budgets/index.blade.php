@@ -107,7 +107,7 @@ $addBudgetPermission = user()->permission('add_budget');
                     </x-forms.link-primary>
  
                  @endif  
-                @if (in_array('client', user_roles()) && ($addEstimateRequestPermission == 'all' || $addEstimateRequestPermission == 'added'))
+                @if (\Illuminate\Support\Facades\Route::has('estimate-request.create') && in_array('client', user_roles()) && ($addEstimateRequestPermission == 'all' || $addEstimateRequestPermission == 'added'))
                     <x-forms.link-primary :link="route('estimate-request.create')" class="mr-3 float-left mb-2 mb-lg-0 mb-md-0 openRightModal" icon="plus">
                         @lang('modules.estimateRequest.createEstimateRequest')
                     </x-forms.link-primary>
@@ -115,7 +115,7 @@ $addBudgetPermission = user()->permission('add_budget');
             </div>
 
             <div class="btn-group mt-2 mt-lg-0 mt-md-0 ml-0 ml-lg-3 ml-md-3" role="group">
-                @if (in_array($viewEstimateRequestPermission, ['all', 'added', 'owned', 'both']))
+                @if (\Illuminate\Support\Facades\Route::has('estimate-request.index') && in_array($viewEstimateRequestPermission, ['all', 'added', 'owned', 'both']))
                     <a href="{{ route('estimate-request.index') }}" class=" btn btn-secondary f-14"
                     data-toggle="tooltip" data-original-title="@lang('modules.estimateRequest.estimateRequests')">
                     <i class="side-icon fa fa-file-invoice-dollar"></i></a>
